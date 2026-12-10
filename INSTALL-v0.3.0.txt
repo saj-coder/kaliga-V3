@@ -1,0 +1,18 @@
+Kaliga V3 — workflow preview v0.3.0
+
+این بسته فقط تغییرات جدید را دارد. فایل‌های Migration قبلی و wrangler.jsonc و package.json را حذف یا جایگزین نکنید.
+
+1) محتوای ZIP را در ریشه پوشه پروژه ادغام کنید (src/index.js جایگزین می‌شود).
+2) در CMD ریشه پروژه، ابتدا Migration آنلاین را اعمال کنید:
+   npx wrangler d1 migrations apply kaliga-v3-db --remote
+   باید فقط 0009_workflows.sql اجرا شود. اگر فایل دیگری در انتظار است، قبل از تایید بررسی کنید.
+3) بعد از موفقیت Migration، src/index.js و src/workflows.js و migrations/0009_workflows.sql را در یک Commit در GitHub قرار دهید. پوشه tests و این راهنما اختیاری هستند.
+4) پس از انتشار، آدرس https://kaliga-v3.saj-exp1.workers.dev/api/health را بررسی کنید:
+   version: 0.3.0; schema_ready: true; expected: 44 tables, 6 views, 9 triggers.
+
+آزمایش اختیاری محلی (Node 22.13 یا بالاتر، از ریشه پروژه، بدون Cloudflare و بدون داده واقعی):
+   node tests/public-api.test.mjs
+   node tests/workflows.test.mjs
+هر دو تست، دیتابیس SQLite موقت در حافظه می‌سازند و روی دیتابیس آنلاین اجرا نمی‌شوند. 17 تست عمومی و 32 تست workflow موفق بودند.
+
+محدودیت: این بسته API پیش‌نمایش است، نه سایت آماده انتشار. ورود با رمز، ثبت‌نام، صدور نشست و انتقال هش رمزها هنوز پیاده نشده است. هیچ نشست یا کاربر واقعی ساخته نشده؛ مسیرهای خصوصی بدون نشست معتبر 401 می‌دهند. توکن‌های ثابت در فایل‌های تست صرفاً داده ساختگی محلی هستند؛ آن‌ها را در D1 آنلاین وارد نکنید. فایل‌ها، ربات تلگرام، رابط مدیریت، احراز هویت نهایی، مهاجرت داده‌ها و تست واقعی Cloudflare باقی مانده‌اند. پنل قدیمی و DNS دست‌نخورده بمانند.
