@@ -1,12 +1,13 @@
 // Kaliga V3 0.2.0 — public, read-only API. No private or write endpoints.
-const VERSION = '0.2.0';
+import { workflow, WorkflowError } from './workflows.js';
+const VERSION = '0.3.0';
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const json = (data, status=200) => Response.json(data, { status, headers });
 const all = async (db, sql, ...params) => (await db.prepare(sql).bind(...params).all()).results;
 const one = (db, sql, ...params) => db.prepare(sql).bind(...params).first();
-const tables = ['accounts','admin_audit','admins','announcements','feedbacks','goal_audit','goal_meta','goal_records','gol_admin_team_notes','gol_audit_log','gol_players','gol_settings','gol_teams','gol_tournament_matches','gol_tournament_settings','gol_tournament_teams','kaliga_ai_knowledge','kaliga_ai_matches','kaliga_ai_requests','kaliga_ai_teams','kaliga_ai_unanswered','legacy_comments','legacy_match_results','legacy_media_images','legacy_media_posts','legacy_phone_predictions','legacy_predictions','matches','member_profiles','page_views','player_counters','players','post_media','posts','predictions','season_archive_snapshots','season_members','seasons','support_messages','support_tickets','teams','telegram_links','telegram_received'];
+const tables = ['api_sessions','accounts','admin_audit','admins','announcements','feedbacks','goal_audit','goal_meta','goal_records','gol_admin_team_notes','gol_audit_log','gol_players','gol_settings','gol_teams','gol_tournament_matches','gol_tournament_settings','gol_tournament_teams','kaliga_ai_knowledge','kaliga_ai_matches','kaliga_ai_requests','kaliga_ai_teams','kaliga_ai_unanswered','legacy_comments','legacy_match_results','legacy_media_images','legacy_media_posts','legacy_phone_predictions','legacy_predictions','matches','member_profiles','page_views','player_counters','players','post_media','posts','predictions','season_archive_snapshots','season_members','seasons','support_messages','support_tickets','teams','telegram_links','telegram_received'];
 const views = ['prediction_points','legacy_phone_prediction_points','season_leaderboard','published_announcements','published_posts','published_post_media'];
-const triggers = ['predictions_require_season_member_insert','predictions_require_season_member_update','season_members_keep_predictions_delete','season_members_keep_predictions_update'];
+const triggers = ['workflow_goal_insert','workflow_goal_no_update','workflow_match_goals','workflow_player_history','workflow_support_user','predictions_require_season_member_insert','predictions_require_season_member_update','season_members_keep_predictions_delete','season_members_keep_predictions_update'];
 const publicRoutes = new Set(['teams','matches','goals','poll','announcements','posts']);
 const teamName = name => name === 'کالما' ? 'گروه ۱۸' : name === 'اومن' ? 'چالدشت' : name;
 async function health(db) {
@@ -19,6 +20,9 @@ async function health(db) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), path = url.pathname;
+    if (path.startsWith('/api/admin/') || path.startsWith('/api/member/')) {
+      try { return await workflow(request, env, path); } catch (e) { return e instanceof WorkflowError ? json({error:e.message},e.status) : json({error:'Service unavailable'},503); }
+    }
     if (request.method !== 'GET') return json({error:'Method not allowed'},405);
     try {
       const db=env.DB;
