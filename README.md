@@ -8,3 +8,4 @@ Experimental foundation. No production data or credentials. The only HTTP endpoi
 4. Verify the health endpoint. Migrations are deliberately NOT applied during deployment. Review and apply separately via Wrangler when ready.
 
 The first migration is a draft multi-season schema for seasons, teams and matches; not the complete database. Existing UUIDs and field values must be retained during future migration. New records default to unpublished as a safety measure. Season-specific week/match limits, authentication, authorization, scoring, audits, file storage and data import remain to be implemented and tested. No production domain changes.
+Initial Cloudflare deployment
