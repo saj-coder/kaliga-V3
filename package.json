@@ -1,0 +1,8 @@
+{
+  "name": "kaliga-v3",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"deploy": "wrangler deploy", "dev": "wrangler dev", "db:local": "wrangler d1 migrations apply kaliga-v3-db --local", "db:remote": "wrangler d1 migrations apply kaliga-v3-db --remote"},
+  "devDependencies": {"wrangler": "^4.0.0"}
+}
