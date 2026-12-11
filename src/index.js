@@ -1,6 +1,6 @@
 // Kaliga V3 0.2.0 — public, read-only API. No private or write endpoints.
 import { workflow, WorkflowError } from './workflows.js';
-const VERSION = '0.4.0-preview';
+const VERSION = '0.6.0-preview';
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const json = (data, status=200) => Response.json(data, { status, headers });
 const all = async (db, sql, ...params) => (await db.prepare(sql).bind(...params).all()).results;
