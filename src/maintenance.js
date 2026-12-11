@@ -2,27 +2,43 @@ import {transfer} from './private-transfer.js';
 // Staging-only, opt-in diagnostics; never uses real passwords or files.
 const enc=new TextEncoder();
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
-async function authorized(request,env){
+const keyFormat=/^[A-Za-z0-9_-]{32,128}$/;
+async function authStatus(request,env,diagnostic=false){
   const key=env.KALIGA_MAINTENANCE_KEY;
-  const candidate=request.headers.get('Authorization')?.match(/^Bearer ([A-Za-z0-9_-]{32,128})$/)?.[1];
-  if(typeof key!=='string'||!/^[A-Za-z0-9_-]{32,128}$/.test(key)||!candidate)return false;
+  if(typeof key!=='string'||!key) return 'SECRET_NOT_BOUND';
+  if(!keyFormat.test(key)) return 'SECRET_FORMAT_INVALID';
+  // Dedicated header for synthetic probes; legacy bearer remains supported.
+  const candidate=(diagnostic?request.headers.get('X-Kaliga-Probe-Key'):null) ?? request.headers.get('Authorization')?.match(/^Bearer (.+)$/i)?.[1];
+  if(!candidate) return 'KEY_NOT_RECEIVED';
+  if(!keyFormat.test(candidate)) return 'KEY_FORMAT_INVALID';
   const [a,b]=await Promise.all([crypto.subtle.digest('SHA-256',enc.encode(key)),crypto.subtle.digest('SHA-256',enc.encode(candidate))]);
-  let diff=0;const x=new Uint8Array(a),y=new Uint8Array(b);for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0;
+  let diff=0;const x=new Uint8Array(a),y=new Uint8Array(b);for(let i=0;i<x.length;i++)diff|=x[i]^y[i];
+  return diff===0?'OK':'KEY_MISMATCH';
 }
 const password='Kaliga-V3-TEST-only!';
 const hash='$2y$10$PSqxjiKSZX91CdyonWfdzOhR.JfaWZio.IZsMi3y8kLNaWzDdPPKK';
 const size=8*1024*1024;
 export async function maintenance(request,env,path){
-  if(request.method!=='POST'||!await authorized(request,env))return reply({error:'Not found'},404);
+  const action=path.slice('/api/maintenance/'.length);
+  if(request.method!=='POST')return reply({error:'Not found'},404);
+  const origin=request.headers.get('Origin');
+  if(origin&&origin!==new URL(request.url).origin)return reply({error:'Not found'},404);
+  const diagnostic=['ready','bcrypt-good','bcrypt-bad','pbkdf2','kv-write','kv-read','kv-delete'].includes(action);
+  const status=await authStatus(request,env,diagnostic);
+  if(status!=='OK'){
+    // Only the harmless readiness check reports a fixed diagnostic code.
+    // Private import and reconciliation preserve the original authorization gate.
+    if(action==='ready')return reply({ok:false,code:status,probe_version:'0.8.1'},status.startsWith('SECRET_')?503:401);
+    return reply({error:'Not found'},404);
+  }
   try{
-    const action=path.slice('/api/maintenance/'.length);
     if(action==='transfer-dry-run'||action==='transfer-commit'){
       const commit=action==='transfer-commit';if(commit&&(env.KALIGA_ALLOW_PRIVATE_IMPORT!=='yes'||request.headers.get('X-Confirm-Frozen')!=='YES-SOURCE-IS-FROZEN'))return reply({ok:false,error:'Import not enabled'},403);
       if(!/^application\/json(?:;|$)/i.test(request.headers.get('content-type')||''))return reply({ok:false,error:'JSON required'},415);
       const reader=request.body?.getReader();if(!reader)return reply({ok:false,error:'No snapshot'},400);let bytes=0,parts=[];while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.length;if(bytes>1048576){await reader.cancel();return reply({ok:false,error:'Snapshot too large'},413);}parts.push(value);}const buf=new Uint8Array(bytes);let i=0;for(const part of parts){buf.set(part,i);i+=part.length;}
       try{return reply(await transfer(env.DB,JSON.parse(new TextDecoder().decode(buf)),commit));}catch(e){return reply({ok:false,error:typeof e?.code==='string'&&/^[A-Z_]+$/.test(e.code)?e.code:'Transfer rejected; no partial commit'},409);}
     }
-    if(action==='ready')return reply({ok:true,kv:!!env.KALIGA_FILES,mode:'synthetic-only'});
+    if(action==='ready')return reply({ok:true,kv:!!env.KALIGA_FILES,mode:'synthetic-only',probe_version:'0.8.1'});
     if(action==='bcrypt-good'||action==='bcrypt-bad'){
       const bcrypt=(await import('bcryptjs')).default;
       const valid=bcrypt.compareSync(action==='bcrypt-good'?password:password+'wrong',hash);
@@ -48,5 +64,5 @@ export async function maintenance(request,env,path){
       return reply({ok:true,teams,matches,players,goals,profiles,predictions,legacy,summary});
     }
     return reply({error:'Not found'},404);
-  }catch{ return reply({ok:false,error:'Probe failed or unsupported'},500); }
+  }catch(e){ return reply({ok:false,code:e?.name==='NotSupportedError'?'ALGORITHM_NOT_SUPPORTED':'PROBE_FAILED',error:'Probe failed or unsupported'},500); }
 }
