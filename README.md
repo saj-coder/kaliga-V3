@@ -10,3 +10,4 @@ Experimental foundation. No production data or credentials. The only HTTP endpoi
 The first migration is a draft multi-season schema for seasons, teams and matches; not the complete database. Existing UUIDs and field values must be retained during future migration. New records default to unpublished as a safety measure. Season-specific week/match limits, authentication, authorization, scoring, audits, file storage and data import remain to be implemented and tested. No production domain changes.
 Initial Cloudflare deployment
 
+
