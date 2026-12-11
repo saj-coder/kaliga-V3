@@ -1,1 +1,350 @@
-{"settings": null, "teams": [], "matches": []}
+{
+  "teams": [
+    {
+      "slot": 1,
+      "team_name": "بوردر",
+      "group_code": "A"
+    },
+    {
+      "slot": 2,
+      "team_name": "تشخیص رنگ ژنرال",
+      "group_code": "A"
+    },
+    {
+      "slot": 3,
+      "team_name": "هم کلاسی ها",
+      "group_code": "A"
+    },
+    {
+      "slot": 4,
+      "team_name": "شهدای میناب",
+      "group_code": "A"
+    },
+    {
+      "slot": 5,
+      "team_name": "بند بن",
+      "group_code": "A"
+    },
+    {
+      "slot": 1,
+      "team_name": "کوچمیون",
+      "group_code": "B"
+    },
+    {
+      "slot": 2,
+      "team_name": "زنده یاد احمدیان",
+      "group_code": "B"
+    },
+    {
+      "slot": 3,
+      "team_name": "گروه ۱۸",
+      "group_code": "B"
+    },
+    {
+      "slot": 4,
+      "team_name": "شهید فریدون جعفری",
+      "group_code": "B"
+    },
+    {
+      "slot": 5,
+      "team_name": "منتخب جهان",
+      "group_code": "B"
+    }
+  ],
+  "matches": [
+    {
+      "stage": "group",
+      "away_ref": "A5",
+      "home_ref": "A2",
+      "match_no": 1,
+      "round_no": 1,
+      "away_score": 2,
+      "group_code": "A",
+      "home_score": 2,
+      "match_time": "11:30:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "B5",
+      "home_ref": "B2",
+      "match_no": 2,
+      "round_no": 1,
+      "away_score": 0,
+      "group_code": "B",
+      "home_score": 2,
+      "match_time": "11:50:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "A4",
+      "home_ref": "A3",
+      "match_no": 3,
+      "round_no": 1,
+      "away_score": 0,
+      "group_code": "A",
+      "home_score": 2,
+      "match_time": "08:10:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "B4",
+      "home_ref": "B3",
+      "match_no": 4,
+      "round_no": 1,
+      "away_score": 0,
+      "group_code": "B",
+      "home_score": 1,
+      "match_time": "08:30:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "A5",
+      "home_ref": "A1",
+      "match_no": 5,
+      "round_no": 2,
+      "away_score": 3,
+      "group_code": "A",
+      "home_score": 2,
+      "match_time": "08:50:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "B5",
+      "home_ref": "B1",
+      "match_no": 6,
+      "round_no": 2,
+      "away_score": 3,
+      "group_code": "B",
+      "home_score": 0,
+      "match_time": "09:10:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "A3",
+      "home_ref": "A2",
+      "match_no": 7,
+      "round_no": 2,
+      "away_score": 0,
+      "group_code": "A",
+      "home_score": 0,
+      "match_time": "09:30:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "B3",
+      "home_ref": "B2",
+      "match_no": 8,
+      "round_no": 2,
+      "away_score": 0,
+      "group_code": "B",
+      "home_score": 1,
+      "match_time": "09:50:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "A4",
+      "home_ref": "A1",
+      "match_no": 9,
+      "round_no": 3,
+      "away_score": 2,
+      "group_code": "A",
+      "home_score": 0,
+      "match_time": "12:10:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "B4",
+      "home_ref": "B1",
+      "match_no": 10,
+      "round_no": 3,
+      "away_score": 1,
+      "group_code": "B",
+      "home_score": 0,
+      "match_time": "12:30:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "A3",
+      "home_ref": "A5",
+      "match_no": 11,
+      "round_no": 3,
+      "away_score": 0,
+      "group_code": "A",
+      "home_score": 0,
+      "match_time": "13:30:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "B3",
+      "home_ref": "B5",
+      "match_no": 12,
+      "round_no": 3,
+      "away_score": 3,
+      "group_code": "B",
+      "home_score": 0,
+      "match_time": "13:50:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "A3",
+      "home_ref": "A1",
+      "match_no": 13,
+      "round_no": 4,
+      "away_score": 1,
+      "group_code": "A",
+      "home_score": 0,
+      "match_time": "10:50:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "B3",
+      "home_ref": "B1",
+      "match_no": 14,
+      "round_no": 4,
+      "away_score": 1,
+      "group_code": "B",
+      "home_score": 0,
+      "match_time": "11:10:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "A2",
+      "home_ref": "A4",
+      "match_no": 15,
+      "round_no": 4,
+      "away_score": 1,
+      "group_code": "A",
+      "home_score": 3,
+      "match_time": "12:50:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "B2",
+      "home_ref": "B4",
+      "match_no": 16,
+      "round_no": 4,
+      "away_score": 1,
+      "group_code": "B",
+      "home_score": 1,
+      "match_time": "13:10:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "A2",
+      "home_ref": "A1",
+      "match_no": 17,
+      "round_no": 5,
+      "away_score": 2,
+      "group_code": "A",
+      "home_score": 2,
+      "match_time": "07:30:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "B2",
+      "home_ref": "B1",
+      "match_no": 18,
+      "round_no": 5,
+      "away_score": 2,
+      "group_code": "B",
+      "home_score": 1,
+      "match_time": "07:50:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "A5",
+      "home_ref": "A4",
+      "match_no": 19,
+      "round_no": 5,
+      "away_score": 0,
+      "group_code": "A",
+      "home_score": 0,
+      "match_time": "10:10:00",
+      "winner_side": null
+    },
+    {
+      "stage": "group",
+      "away_ref": "B5",
+      "home_ref": "B4",
+      "match_no": 20,
+      "round_no": 5,
+      "away_score": 0,
+      "group_code": "B",
+      "home_score": 2,
+      "match_time": "10:30:00",
+      "winner_side": null
+    },
+    {
+      "stage": "semifinal",
+      "away_ref": "RANK:B:2",
+      "home_ref": "RANK:A:1",
+      "match_no": 21,
+      "round_no": 1,
+      "away_score": 0,
+      "group_code": null,
+      "home_score": 1,
+      "match_time": "15:30:00",
+      "winner_side": "away"
+    },
+    {
+      "stage": "semifinal",
+      "away_ref": "RANK:A:2",
+      "home_ref": "RANK:B:1",
+      "match_no": 22,
+      "round_no": 2,
+      "away_score": 1,
+      "group_code": null,
+      "home_score": 2,
+      "match_time": "16:00:00",
+      "winner_side": null
+    },
+    {
+      "stage": "final",
+      "away_ref": "WIN:22",
+      "home_ref": "WIN:21",
+      "match_no": 23,
+      "round_no": 1,
+      "away_score": 0,
+      "group_code": null,
+      "home_score": 1,
+      "match_time": "18:15:00",
+      "winner_side": null
+    },
+    {
+      "stage": "third_place",
+      "away_ref": "LOSE:22",
+      "home_ref": "LOSE:21",
+      "match_no": 24,
+      "round_no": 1,
+      "away_score": 2,
+      "group_code": null,
+      "home_score": 1,
+      "match_time": "17:30:00",
+      "winner_side": null
+    }
+  ],
+  "settings": {
+    "venue": "مدرسه شهادت روستای چاشم",
+    "published": true,
+    "event_title": "مسابقات گل کوچک",
+    "event_date_label": "۱۶ مرداد ۱۴۰۵"
+  }
+}

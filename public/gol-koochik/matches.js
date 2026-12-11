@@ -107,55 +107,51 @@
     return groupMatches(groupCode).filter(isFinished).length === 10;
   }
 
-  function resolveMatchSide(reference) {
-    if (/^[AB][1-5]$/.test(reference)) {
-      return teamNameFromSlot(reference);
-    }
+  // Preserve the exported scores and winner_side exactly. An explicit winner
+  // contradicting a non-draw score must be reviewed before resolving brackets.
+  function winnerConflict(match) {
+    return isFinished(match) && match.home_score !== match.away_score &&
+      ['home', 'away'].includes(match.winner_side) &&
+      match.winner_side !== (match.home_score > match.away_score ? 'home' : 'away');
+  }
 
+  function winningSide(match) {
+    if (!isFinished(match) || winnerConflict(match)) return null;
+    if (match.home_score > match.away_score) return 'home';
+    if (match.away_score > match.home_score) return 'away';
+    return ['home', 'away'].includes(match.winner_side) ? match.winner_side : null;
+  }
+
+  function resolveTeam(reference) {
+    if (/^[AB][1-5]$/.test(reference)) return teamMap().get(reference) || null;
     const rank = /^RANK:([AB]):([12])$/.exec(reference);
-    if (rank) {
-      const [, groupCode, positionText] = rank;
-      if (!groupComplete(groupCode)) {
-        return positionText === '1'
-          ? `اول گروه ${groupCode}`
-          : `دوم گروه ${groupCode}`;
-      }
-      return calculateStandings(groupCode)[Number(positionText) - 1]?.name || reference;
+    if (rank) return groupComplete(rank[1]) ? calculateStandings(rank[1])[Number(rank[2])-1]?.name || null : null;
+    const link = /^(WIN|LOSE):(\d+)$/.exec(reference);
+    if (link) {
+      const source = state.matches.find(m => m.match_no === Number(link[2]));
+      return source ? (link[1] === 'WIN' ? matchWinner(source) : matchLoser(source)) : null;
     }
+    return null;
+  }
 
-    const winner = /^WIN:(\d+)$/.exec(reference);
-    if (winner) {
-      const source = state.matches.find(match => match.match_no === Number(winner[1]));
-      return source ? (matchWinner(source) || `برنده بازی ${fa(winner[1])}`) : reference;
-    }
-
-    const loser = /^LOSE:(\d+)$/.exec(reference);
-    if (loser) {
-      const source = state.matches.find(match => match.match_no === Number(loser[1]));
-      return source ? (matchLoser(source) || `بازنده بازی ${fa(loser[1])}`) : reference;
-    }
-
+  function resolveMatchSide(reference) {
+    const team = resolveTeam(reference);
+    if (team) return team;
+    const rank = /^RANK:([AB]):([12])$/.exec(reference);
+    if (rank) return `${rank[2] === '1' ? 'اول' : 'دوم'} گروه ${rank[1]}`;
+    const link = /^(WIN|LOSE):(\d+)$/.exec(reference);
+    if (link) return `${link[1] === 'WIN' ? 'برنده' : 'بازنده'} بازی ${fa(link[2])} (نیازمند تأیید)`;
     return reference;
   }
 
   function matchWinner(match) {
-    if (!isFinished(match)) return null;
-    if (match.home_score > match.away_score) return resolveMatchSide(match.home_ref);
-    if (match.away_score > match.home_score) return resolveMatchSide(match.away_ref);
-    if (match.winner_side === 'home') return resolveMatchSide(match.home_ref);
-    if (match.winner_side === 'away') return resolveMatchSide(match.away_ref);
-    return null;
+    const side = winningSide(match);
+    return side ? resolveTeam(match[`${side}_ref`]) : null;
   }
 
   function matchLoser(match) {
-    if (!isFinished(match)) return null;
-
-    if (match.home_score > match.away_score) return resolveMatchSide(match.away_ref);
-    if (match.away_score > match.home_score) return resolveMatchSide(match.home_ref);
-
-    if (match.winner_side === 'home') return resolveMatchSide(match.away_ref);
-    if (match.winner_side === 'away') return resolveMatchSide(match.home_ref);
-    return null;
+    const side = winningSide(match);
+    return side ? resolveTeam(match[side === 'home' ? 'away_ref' : 'home_ref']) : null;
   }
 
   function stageLabel(match) {
@@ -265,12 +261,13 @@
 
       if (match.stage !== 'group' && isFinished(match)) {
         const winner = matchWinner(match);
-        if (winner) {
+        if (winner || winnerConflict(match) || !resolveTeam(match.home_ref) || !resolveTeam(match.away_ref)) {
           const winnerLine = document.createElement('div');
           winnerLine.className = 'tournament-match-winner';
-          winnerLine.textContent = match.stage === 'third_place'
-            ? `مقام سوم: ${winner}`
-            : `برنده: ${winner}`;
+          winnerLine.textContent = winnerConflict(match)
+            ? `تعارض نتیجه و برنده ثبت‌شده: ${resolveMatchSide(match[`${match.winner_side}_ref`])}؛ نیازمند تأیید`
+            : (!winner ? 'نام برنده نیازمند تأیید نتیجه مرحله قبل است.'
+              : (match.stage === 'third_place' ? `مقام سوم: ${winner}` : `برنده: ${winner}`));
           card.appendChild(winnerLine);
         }
       }
@@ -311,7 +308,10 @@
       titleEl.textContent = state.settings.event_title;
       metaEl.textContent = `${state.settings.event_date_label} — ${state.settings.venue}`;
       renderGroups(); renderStandings(); renderSchedule(); renderChampion(); root.classList.remove('hidden');
-      notice.textContent = state.matches.every(isFinished) ? 'نسخه ثابت نتایج ثبت‌شده؛ بدون تغییر آنلاین.' : 'نسخه ثابت اطلاعات ثبت‌شده؛ برخی نتایج هنوز در منبع مشخص نیستند.';
+      const conflicts = state.matches.filter(winnerConflict);
+      notice.textContent = conflicts.length
+        ? `نسخه ثابت نتایج ثبت‌شده؛ تعارض نتیجه و برنده در بازی ${conflicts.map(m => fa(m.match_no)).join('، ')}. تعیین نام تیم‌های مراحل بعد نیازمند تأیید است.`
+        : (state.matches.every(isFinished) ? 'نسخه ثابت نتایج ثبت‌شده؛ بدون تغییر آنلاین.' : 'نسخه ثابت اطلاعات ثبت‌شده؛ برخی نتایج هنوز در منبع مشخص نیستند.');
     } catch (error) { notice.textContent = 'آرشیو نتایج در دسترس نیست یا نیاز به بررسی دارد.'; }
   }
   load();
