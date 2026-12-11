@@ -1,4 +1,4 @@
-import {validHash,username} from './auth.js';
+import {validHash,username,memberName} from './auth.js';
 // No credentials in this snapshot. Staging/commit gated independently of normal login.
 const lists=['accounts','profiles','admins','predictions','legacy','phone_legacy','matches'];
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(x);
@@ -17,7 +17,16 @@ export function validateSnapshot(s){
   for(const k of lists){check(Array.isArray(s[k])&&s[k].length<=2500&&s.counts[k]===s[k].length&&s[k].every(x=>exactFields(x,cols[k])), 'INVALID_ROWS_'+k);check(unique(s[k],x=>x.id??x.user_id),'DUPLICATE_'+k);}
   check(s.accounts.every(a=>uuid(a.id)&&stamp(a.created_at)),'INVALID_ACCOUNTS');
   const users=new Set(s.accounts.map(a=>a.id)),profiles=new Set(s.profiles.map(a=>a.user_id));
-  check(s.profiles.every(p=>users.has(p.user_id)&&/^[a-z0-9_]{3,24}$/.test(p.username)&&/^09\d{9}$/.test(p.phone)&&['active','suspended'].includes(p.status)&&stamp(p.created_at))&&unique(s.profiles,p=>p.username)&&unique(s.profiles,p=>p.phone),'INVALID_PROFILES');
+  // Same username rules as the old signup page. Never rewrite a source identity.
+  // Fixed error codes only: no usernames, phone numbers, IDs or hashes in reports.
+  check(s.profiles.every(p=>users.has(p.user_id)),'PROFILE_ACCOUNT_MISSING');
+  check(s.profiles.every(p=>memberName(p.username)),'PROFILE_USERNAME_INVALID');
+  check(s.profiles.every(p=>username(p.username)===p.username),'PROFILE_USERNAME_NORMALIZATION_REVIEW');
+  check(unique(s.profiles,p=>p.username),'PROFILE_USERNAME_DUPLICATE');
+  check(s.profiles.every(p=>typeof p.phone==='string'&&/^09\d{9}$/.test(p.phone)),'PROFILE_PHONE_INVALID');
+  check(unique(s.profiles,p=>p.phone),'PROFILE_PHONE_DUPLICATE');
+  check(s.profiles.every(p=>['active','suspended'].includes(p.status)),'PROFILE_STATUS_INVALID');
+  check(s.profiles.every(p=>stamp(p.created_at)),'PROFILE_TIMESTAMP_INVALID');
   check(s.admins.every(a=>users.has(a.user_id)&&str(a.username,1,120)&&stamp(a.created_at))&&unique(s.admins,a=>a.username),'INVALID_ADMINS');
   if(v2){check(Array.isArray(s.credentials)&&s.credentials.length===s.accounts.length&&unique(s.credentials,c=>c?.user_id)&&s.credentials.every(c=>exactFields(c,['user_id','password_hash'])&&users.has(c.user_id)&&validHash(c.password_hash)), 'INVALID_CREDENTIALS');check(s.admins.every(a=>username(a.username)===a.username)&&unique(s.admins,a=>username(a.username)),'ADMIN_ALIAS_REVIEW_REQUIRED');}
   const matches=new Map(s.matches.map(m=>[m.id,m]));

@@ -11,7 +11,8 @@ const digest=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)));
 const digits=v=>v.replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)));
 export const username=v=>typeof v==='string'?digits(v.normalize('NFKC').trim().toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک')):'';
 const phone=v=>typeof v==='string'?digits(v).replace(/[^0-9]/g,'').replace(/^(0098|98)(?=9\d{9}$)/,'0'):'';
-const memberName=v=>/^[a-z0-9_]{3,24}$/.test(v);
+// Match the existing Kaliga signup rule: Unicode letters, numbers and underscore.
+export const memberName=v=>typeof v==='string'&&/^[\p{L}\p{N}_]{3,24}$/u.test(v);
 const passwordOK=(p,min)=>typeof p==='string'&&p.length>=min&&enc.encode(p).length<=72&&!p.includes('\0');
 async function readBody(r){if(!/^application\/json(?:;|$)/i.test(r.headers.get('content-type')||''))throw Error('body');const rd=r.body?.getReader();if(!rd)throw Error('body');let a=[],n=0;while(true){const x=await rd.read();if(x.done)break;n+=x.value.length;if(n>4096){await rd.cancel();throw Error('body');}a.push(x.value);}const b=new Uint8Array(n);let i=0;for(const c of a){b.set(c,i);i+=c.length;}return JSON.parse(new TextDecoder().decode(b));}
 async function ready(db){const r=await one(db,"SELECT json_extract(payload,'$.accounts_imported') AS a,json_extract(payload,'$.predictions_imported') AS p FROM season_archive_snapshots WHERE season_id=1405 AND source_key='v3_initial_import'");return r?.a===1&&r?.p===1;}
