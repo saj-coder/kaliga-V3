@@ -302,7 +302,7 @@
       "group_code": null,
       "home_score": 1,
       "match_time": "15:30:00",
-      "winner_side": "away"
+      "winner_side": "home"
     },
     {
       "stage": "semifinal",
@@ -346,5 +346,14 @@
     "published": true,
     "event_title": "مسابقات گل کوچک",
     "event_date_label": "۱۶ مرداد ۱۴۰۵"
-  }
+  },
+  "archive_corrections": [
+    {
+      "match_no": 21,
+      "field": "winner_side",
+      "original": "away",
+      "corrected": "home",
+      "basis": "Archive owner confirmed هم کلاسی ها won the tournament and گروه ۱۸ lost the third-place match; consistent with exported scores."
+    }
+  ]
 }
