@@ -1,6 +1,7 @@
+import { maintenance } from './maintenance.js';
 // Kaliga V3 — staging public and authenticated workflow API.
 import { workflow, WorkflowError } from './workflows.js';
-const VERSION = '0.7.0-integrated';
+const VERSION = '0.8.0-migration-ready';
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const json = (data, status=200) => Response.json(data, { status, headers });
 const all = async (db, sql, ...params) => (await db.prepare(sql).bind(...params).all()).results;
@@ -14,7 +15,7 @@ async function initialImport(db,season=1405) {
   const row=await one(db,"SELECT payload FROM season_archive_snapshots WHERE season_id=? AND source_key='v3_initial_import'",season);
   if(!row)return null;
   const p=JSON.parse(row.payload);
-  return {source_exported_at:p.source_exported_at,public_data_imported:p.public_data_imported===true,predictions_imported:p.predictions_imported===true,accounts_imported:p.accounts_imported===true,media_imported:p.media_imported===true,analytics_imported:p.analytics_imported===true};
+  return {source_exported_at:p.source_exported_at,public_data_imported:p.public_data_imported===true,predictions_imported:p.predictions_imported===true,accounts_imported:p.accounts_imported===true,account_profiles_imported:p.account_profiles_imported===true,legacy_predictions_imported:p.legacy_predictions_imported===true,media_imported:p.media_imported===true,analytics_imported:p.analytics_imported===true};
 }
 async function health(db) {
   const objects = await all(db,"SELECT name,type FROM sqlite_master WHERE type IN ('table','view','trigger')");
@@ -27,6 +28,7 @@ async function health(db) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), path = url.pathname;
+    if (path.startsWith('/api/maintenance/')) return maintenance(request,env,path);
     if (path.startsWith('/api/admin/') || path.startsWith('/api/member/')) {
       try { return await workflow(request, env, path); } catch (e) { return e instanceof WorkflowError ? json({error:e.message},e.status) : json({error:'Service unavailable'},503); }
     }
