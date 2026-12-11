@@ -4,10 +4,25 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "d1_databases": [{
-    "binding": "DB",
-    "database_name": "kaliga-v3-db",
-    "database_id": "7a824b23-7da0-4e8c-abc2-06f223779149",
-    "migrations_dir": "migrations"
-  }]
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kaliga-v3-db",
+      "database_id": "7a824b23-7da0-4e8c-abc2-06f223779149",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KALIGA_FILES",
+      "id": "6c8182f3b9b44eb3bbf836d72fc8c87c"
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": [
+      "/api/*"
+    ],
+    "html_handling": "auto-trailing-slash"
+  }
 }
