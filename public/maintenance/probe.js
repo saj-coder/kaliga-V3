@@ -4,10 +4,10 @@ $('go').onclick=async()=>{
   const key=$('key').value.trim();if(!/^[A-Za-z0-9_-]{32,128}$/.test(key)){$('message').textContent='کلید موقت باید حداقل ۳۲ نویسه انگلیسی داشته باشد.';return;}
   $('key').value='';$('key').type='password';$('go').disabled=true;$('copy').disabled=true;
   const id=crypto.randomUUID(),result={};
-  const run=async action=>{try{const response=await fetch('/api/maintenance/'+action,{method:'POST',headers:{Authorization:'Bearer '+key,'X-Probe-ID':id},cache:'no-store'});let body;try{body=await response.json();}catch{body={ok:false,error:'Non-JSON response (check Worker resource limit)'};}return {http:response.status,...body};}catch{return {ok:false,error:'Network error'};}};
+  const run=async action=>{try{const response=await fetch('/api/maintenance/'+action,{method:'POST',headers:{'X-Kaliga-Probe-Key':key,'X-Probe-ID':id},cache:'no-store'});let body;const raw=await response.text();try{body=JSON.parse(raw);}catch{body={ok:false,code:/\b1102\b|exceeded resource limits/i.test(raw)?'WORKER_RESOURCE_LIMIT':'NON_JSON_RESPONSE'};}return {http:response.status,...body};}catch{return {ok:false,error:'Network error'};}};
   const show=()=>{$('result').textContent=JSON.stringify(result,null,2);};
-  try{result.ready=await run('ready');show();if(!result.ready.ok){$('message').textContent='کلید یا تنظیمات نامعتبر است.';return;}
-    for(const name of ['reconcile','bcrypt-good','bcrypt-bad','pbkdf2','kv-write','kv-read']){$('message').textContent='آزمایش: '+name;result[name]=await run(name);show();}
+  try{result.ready=await run('ready');show();if(!result.ready.ok){const messages={SECRET_NOT_BOUND:'کلید در محیط اجرای سایت در دسترس نیست.',SECRET_FORMAT_INVALID:'قالب کلید ذخیره‌شده معتبر نیست.',KEY_NOT_RECEIVED:'کلید به بک‌اند نرسیده است.',KEY_FORMAT_INVALID:'قالب کلید ارسالی معتبر نیست.',KEY_MISMATCH:'کلید واردشده با مقدار ذخیره‌شده یکسان نیست.'};$('message').textContent=messages[result.ready.code]||'مسیر آزمایش پاسخ معتبر نداد؛ گزارش را ارسال کن.';return;}
+    for(const name of ['bcrypt-good','bcrypt-bad','pbkdf2','kv-write','kv-read']){$('message').textContent='آزمایش: '+name;result[name]=await run(name);show();}
     if(result['kv-read'].reason==='not_visible_yet'){await new Promise(r=>setTimeout(r,3000));result['kv-read-retry']=await run('kv-read');show();}
   }finally{if(result.ready?.ok&&result['kv-write']){result['kv-delete']=await run('kv-delete');show();}$('go').disabled=false;$('copy').disabled=false;if(result.ready?.ok)$('message').textContent='نتیجه آماده است. فقط همین گزارش را ارسال کن.';}
 };
