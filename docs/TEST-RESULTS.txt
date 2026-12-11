@@ -1,0 +1,70 @@
+PASS seed succeeds with constraints
+PASS source counts exact
+PASS results, scorer totals, pending and inactive preserved
+PASS no invented accounts or predictions
+PASS health shows real staged state
+PASS public matches, teams, goals and news reflect import
+PASS unmigrated poll never reports zero as real data
+PASS repeat import cannot overwrite a current result
+PASS member prediction history is locked until actual migration
+PASS admin-only roster remains protected
+10 import tests passed
+PASS empty schema health
+PASS empty seasons
+PASS seasons hide unpublished
+PASS hidden season denied
+PASS team isolation
+PASS published matches only
+PASS prediction time and status
+PASS goals latest week and hidden/excluded
+PASS historical goals isolated
+PASS poll aggregates no personal data
+PASS posts and media hide drafts and creator
+PASS announcements hide drafts
+PASS no public private endpoints
+PASS writes denied
+PASS pending prediction retained and season ranked independently
+PASS result correction recomputes points
+PASS missing schema detected
+17 tests passed
+PASS health 44 tables
+PASS report requires admin session
+PASS invalid date range rejected
+PASS Tehran date boundaries and distinct ids
+PASS missing days filled
+PASS goal report protects roster and stays in season
+PASS goal report sums pending and excludes marked match
+7 report tests passed
+PASS health 44 tables
+PASS anonymous denied
+PASS member cannot access admin
+PASS expired session denied
+PASS member blocked from other season
+PASS new prediction kept pending
+PASS wrong-season match rejected
+PASS cooldown
+PASS edit limit
+PASS invalid goals rollback result and audit
+PASS valid match update + goals + audit
+PASS exact prediction automatically scored
+PASS stale revision rejected
+PASS score correction recomputes points and preserves scorers
+PASS prediction closed after result
+PASS rankings isolated
+PASS player counter P108
+PASS player team immutable
+PASS support ticket created
+PASS support inaccessible to other user
+PASS support cooldown blocks spam
+PASS admin reply and status
+PASS closed ticket blocks reply
+PASS draft hidden; publish visible
+PASS suspended account denied
+PASS new season initialized separately
+PASS create match and audit
+PASS wrong season roster not accepted
+PASS counter rollback
+PASS create team
+PASS publish announcement
+PASS revoked session denied
+32 workflow tests passed

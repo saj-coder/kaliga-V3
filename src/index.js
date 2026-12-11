@@ -1,6 +1,6 @@
-// Kaliga V3 0.2.0 — public, read-only API. No private or write endpoints.
+// Kaliga V3 — staging public and authenticated workflow API.
 import { workflow, WorkflowError } from './workflows.js';
-const VERSION = '0.6.0-preview';
+const VERSION = '0.7.0-integrated';
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const json = (data, status=200) => Response.json(data, { status, headers });
 const all = async (db, sql, ...params) => (await db.prepare(sql).bind(...params).all()).results;
@@ -10,12 +10,19 @@ const views = ['prediction_points','legacy_phone_prediction_points','season_lead
 const triggers = ['workflow_goal_insert','workflow_goal_no_update','workflow_match_goals','workflow_player_history','workflow_support_user','predictions_require_season_member_insert','predictions_require_season_member_update','season_members_keep_predictions_delete','season_members_keep_predictions_update'];
 const publicRoutes = new Set(['teams','matches','goals','poll','announcements','posts']);
 const teamName = name => name === 'کالما' ? 'گروه ۱۸' : name === 'اومن' ? 'چالدشت' : name;
+async function initialImport(db,season=1405) {
+  const row=await one(db,"SELECT payload FROM season_archive_snapshots WHERE season_id=? AND source_key='v3_initial_import'",season);
+  if(!row)return null;
+  const p=JSON.parse(row.payload);
+  return {source_exported_at:p.source_exported_at,public_data_imported:p.public_data_imported===true,predictions_imported:p.predictions_imported===true,accounts_imported:p.accounts_imported===true,media_imported:p.media_imported===true,analytics_imported:p.analytics_imported===true};
+}
 async function health(db) {
   const objects = await all(db,"SELECT name,type FROM sqlite_master WHERE type IN ('table','view','trigger')");
   const has = (name,type) => objects.some(o=>o.name===name && o.type===type);
   const found = {tables: tables.filter(n=>has(n,'table')).length, views:views.filter(n=>has(n,'view')).length,triggers:triggers.filter(n=>has(n,'trigger')).length};
   const ready = found.tables===tables.length && found.views===views.length && found.triggers===triggers.length;
-  return json({project:'Kaliga V3',version:VERSION,backend:'Cloudflare Workers',database:'Cloudflare D1',connection:'CONNECTED',status:ready?'ONLINE':'SCHEMA_INCOMPLETE',schema_ready:ready,expected:{tables:tables.length,views:views.length,triggers:triggers.length},found},ready?200:503);
+  const imported=ready?await initialImport(db):null;
+  return json({initial_public_import:imported,project:'Kaliga V3',version:VERSION,backend:'Cloudflare Workers',database:'Cloudflare D1',connection:'CONNECTED',status:ready?'ONLINE':'SCHEMA_INCOMPLETE',schema_ready:ready,expected:{tables:tables.length,views:views.length,triggers:triggers.length},found},ready?200:503);
 }
 export default {
   async fetch(request, env) {
@@ -47,6 +54,7 @@ export default {
         ]);
         return json({season,week:week.results[0].week,goals:goals.results.map(g=>({...g,team:season===1405?teamName(g.team):g.team,pending:!!g.pending})),matches:matches.results.map(m=>({...m,excluded:!!m.excluded}))});
       }
+      if(resource==='poll'){const state=await initialImport(db,season);if(state&&!state.predictions_imported)return json({season,error:'Prediction history has not been transferred',code:'PREDICTIONS_NOT_IMPORTED'},503);}
       if(resource==='poll') return json({season,poll:await all(db,`SELECT m.id AS match_id,count(p.id) AS total,count(CASE WHEN p.home_guess>p.away_guess THEN 1 END) AS home_wins,count(CASE WHEN p.home_guess=p.away_guess THEN 1 END) AS draws,count(CASE WHEN p.home_guess<p.away_guess THEN 1 END) AS away_wins FROM matches m JOIN seasons s ON s.id=m.season_id AND s.published=1 LEFT JOIN predictions p ON p.season_id=m.season_id AND p.match_id=m.id WHERE m.season_id=? AND m.published=1 GROUP BY m.id ORDER BY m.week_number,m.match_number`,season)});
       if(resource==='announcements') return json({season,announcements:await all(db,'SELECT id,title,body,pinned,created_at FROM published_announcements WHERE season_id=? ORDER BY pinned DESC,created_at DESC,id',season)});
       if(resource==='posts') {

@@ -1,0 +1,1 @@
+{"name":"kaliga-v3-compat-probe","private":true,"type":"module","scripts":{"probe":"node run-probe.mjs"},"dependencies":{"bcryptjs":"3.0.3"},"devDependencies":{"wrangler":"^4.0.0"}}

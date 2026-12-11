@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import worker from '../src/index.js';
 const sqlite=new DatabaseSync(':memory:');sqlite.exec('PRAGMA foreign_keys=ON');
 const migrationDirs=[new URL('../migrations/',import.meta.url)];
-for(const dir of migrationDirs)for(const f of readdirSync(dir).filter(x=>x.endsWith('.sql')).sort())sqlite.exec(readFileSync(new URL(f,dir),'utf8'));
+for(const dir of migrationDirs)for(const f of readdirSync(dir).filter(x=>/^000[1-9]_/.test(x)).sort())sqlite.exec(readFileSync(new URL(f,dir),'utf8'));
 // Local D1 adapter: same SQL + atomic batch, not an actual workerd integration test.
 const DB={prepare(sql){const st=sqlite.prepare(sql);let params=[];const args=()=>/\?\d+/.test(sql)?[Object.fromEntries(params.map((v,i)=>['?'+(i+1),v]))]:params;return {bind(...p){params=p;return this;},async all(){return {results:st.all(...args())};},async first(){return st.get(...args())||null;}};},async batch(q){sqlite.exec('BEGIN');try{const r=[];for(const s of q)r.push(await s.all());sqlite.exec('COMMIT');return r;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
 const tokens={admin:'a'.repeat(64),member:'b'.repeat(64),other:'c'.repeat(64),expired:'d'.repeat(64)};

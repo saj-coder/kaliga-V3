@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import worker from '../src/index.js';
 const sqlite=new DatabaseSync(':memory:');
 sqlite.exec('PRAGMA foreign_keys=ON');
-for(const f of readdirSync(new URL('../migrations/',import.meta.url)).sort()) sqlite.exec(readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));
+for(const f of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>/^000[1-9]_/.test(f)).sort()) sqlite.exec(readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));
 const DB={prepare(sql){let p=[];const stmt=sqlite.prepare(sql);return {bind(...v){p=v;return this;},async all(){return {results:stmt.all(...p)};},async first(){return stmt.get(...p)||null;}};},async batch(stmts){return Promise.all(stmts.map(s=>s.all()));}};
 let count=0;
 async function test(label,fn){await fn();count++;console.log('PASS',label);}

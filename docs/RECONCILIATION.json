@@ -1,0 +1,107 @@
+{
+  "source": {
+    "season": 1405,
+    "purpose": "preflight",
+    "exported_at": "2026-12-11T11:29:39.704079+03:30"
+  },
+  "tables": {
+    "comments": 3,
+    "feedbacks": 19,
+    "gol_teams": 11,
+    "gol_admins": 2,
+    "page_views": 11642,
+    "gol_players": 55,
+    "media_posts": 1,
+    "predictions": 741,
+    "gol_settings": 1,
+    "media_images": 1,
+    "gol_audit_log": 38,
+    "match_results": 48,
+    "kaliga_ai_teams": 12,
+    "kaliga_ai_matches": 66,
+    "season_1405_posts": 3,
+    "season_1405_teams": 12,
+    "kaliga_admin_audit": 0,
+    "kaliga_ai_requests": 12,
+    "kaliga_ai_knowledge": 13,
+    "season_1405_matches": 66,
+    "season_1405_players": 107,
+    "gol_admin_team_notes": 0,
+    "gol_tournament_teams": 10,
+    "kaliga_ai_unanswered": 0,
+    "kaliga_telegram_links": 0,
+    "season_1405_goal_meta": 30,
+    "gol_tournament_matches": 24,
+    "kaliga_member_profiles": 59,
+    "kaliga_support_tickets": 1,
+    "season_1405_goal_audit": 6,
+    "season_1405_post_media": 6,
+    "gol_tournament_settings": 1,
+    "kaliga_1405_predictions": 429,
+    "kaliga_support_messages": 2,
+    "season_1405_predictions": 0,
+    "kaliga_telegram_received": 0,
+    "season_1405_goal_records": 93,
+    "season_1405_announcements": 0
+  },
+  "predictions": {
+    "exact": 10,
+    "total": 429,
+    "wrong": 183,
+    "scored": 382,
+    "season": 1405,
+    "outcome": 189,
+    "pending": 47,
+    "participants": 58,
+    "total_points": 219,
+    "unlinked_matches": 0
+  },
+  "auth": {
+    "total": 73,
+    "no_password": 0,
+    "bcrypt_cost_10": 73,
+    "other_password": 0
+  },
+  "storage": [
+    {
+      "bytes": 17900321,
+      "bucket": "gol-registration-private",
+      "public": false,
+      "objects": 84,
+      "file_size_limit": 8388608,
+      "allowed_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "application/pdf"
+      ]
+    },
+    {
+      "bytes": 6504135,
+      "bucket": "kaliga-1405-media",
+      "public": true,
+      "objects": 18,
+      "file_size_limit": 52428800,
+      "allowed_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "video/mp4",
+        "video/webm"
+      ]
+    },
+    {
+      "bytes": 0,
+      "bucket": "media",
+      "public": true,
+      "objects": 0,
+      "file_size_limit": null,
+      "allowed_mime_types": null
+    }
+  ],
+  "analytics": {
+    "views": 11642,
+    "last_day": "2026-12-11",
+    "first_day": "2025-11-24",
+    "unique_visitor_ids": 1209
+  }
+}
