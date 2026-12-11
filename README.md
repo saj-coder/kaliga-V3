@@ -1,13 +1,21 @@
-# Kaliga V3 — 0.1.0
+# Kaliga V3 — 0.7.0-integrated (staging)
 
-Experimental foundation. No production data or credentials. The only HTTP endpoints are GET / and GET /api/health. This is not a replacement for the live site.
+این بسته کم‌حجم همه کدهای نسخه قبلی V3 را یکجا به همراه ورود اولیه داده واقعی فصل ۱۴۰۵ ارائه می‌دهد. نسخه نهایی قابل انتقال دامنه نیست. فایل‌های تصویری و ویدیویی که قبلاً در GitHub آپلود کرده‌اید را نگه دارید؛ برای جلوگیری از مشکل دانلود دوباره در ZIP قرار نگرفته‌اند.
 
-1. The experimental D1 database ID is already configured in `wrangler.jsonc`. Do not add API tokens or user data.
-2. Upload the contents of this directory to the root of the new private repository.
-3. Connect the existing experimental Worker to that repository (Settings > Builds). Use `main` (or actual default branch), repository root, no custom build command and `npx wrangler deploy` as deploy command.
-4. Verify the health endpoint. Migrations are deliberately NOT applied during deployment. Review and apply separately via Wrangler when ready.
+## نصب
+1. فقط در مخزن خصوصی جدید saj-coder/kaliga-V3، نه مخزن یا دامنه قدیمی، فایل‌ها را با حفظ مسیر آپلود کنید. پوشه‌های public، src، migrations و فایل wrangler.jsonc در ریشه مخزن هستند. فایل‌های قبلی خارج از بسته را حذف نکنید. package.json وابستگی جدید ندارد؛ اگر package-lock.json دارید حذف نکنید. پوشه‌های tests، docs و tools اختیاری/محلی هستند؛ پوشه exports لازم نیست در GitHub باشد.
+2. در Cloudflare > Workers & Pages > kaliga-v3 > Settings > Builds، دستور Deploy command را برای شاخه اصلی به دستور زیر تغییر دهید:
 
-The first migration is a draft multi-season schema for seasons, teams and matches; not the complete database. Existing UUIDs and field values must be retained during future migration. New records default to unpublished as a safety measure. Season-specific week/match limits, authentication, authorization, scoring, audits, file storage and data import remain to be implemented and tested. No production domain changes.
-Initial Cloudflare deployment
+```
+npx wrangler d1 migrations apply DB --remote && npx wrangler deploy
+```
 
+این دستور مهاجرت‌ها را در محیط ساخت ابری اعمال می‌کند؛ نیازی به CMD کامپیوتر نیست. توکن محیط ساخت باید اجازه تغییر D1 در همان حساب جدید را داشته باشد. اگر خطای مجوز یا تضاد داده آمد، اجرای دوباره یا حذف داده انجام ندهید؛ ابتدا خطا را بررسی کنید. امکان اجرای واقعی build و مجوز آن در محیط کاربر هنوز بررسی نشده است. Migration جدید فقط INSERT دارد و اگر فصل ۱۴۰۵ قبلاً ایجاد شده باشد متوقف می‌شود؛ بازنویسی ندارد. Migration شماره 0001 تا 0009 بدون تغییر است.
+3. فایل‌ها را در یک Commit ثبت کنید. پس از موفقیت Build، به https://kaliga-v3.saj-exp1.workers.dev/api/health بروید. نسخه 0.7.0-integrated، schema_ready=true و initial_public_import.public_data_imported=true مورد انتظار است. تعداد جداول 44، نماها 6 و تریگرها 9 است. پیش‌بینی‌ها، حساب‌ها، رسانه و بازدیدها هنوز false هستند.
+4. صفحه https://kaliga-v3.saj-exp1.workers.dev/1405/ داده اولیه آنلاین را نمایش می‌دهد. منبع داده ۱۱ دسامبر ۲۰۲۶ است؛ تغییرات آینده در سایت قدیمی خودکار منتقل نمی‌شوند. تا قطع نهایی، سایت قدیمی مرجع است. برای جلوگیری از آمار غلط، آمار پیش‌بینی و مسیر حساب فصل جاری تا تکمیل انتقال غیرفعال است. پنل آزمایشی و نسخه ثابت فصل قدیم حفظ شده‌اند.
 
+## دسترسی موقت مدیر (اختیاری، فقط جهت آزمایش)
+ابزار tools/ADMIN-SESSION-LOCAL.html را روی کامپیوتر باز کنید، نه روی سایت. ابزار بدون شبکه یک توکن ۲۵۶ بیتی تصادفی می‌سازد و فقط هش آن را در دستور SQL قرار می‌دهد. دستور را در کنسول دیتابیس جدید اجرا کنید و توکن را فقط در کادر اتصال آزمایشی API پنل V3 وارد کنید. حساب آزمایشی مستقل است؛ نشست پس از ۳۰ دقیقه منقضی می‌شود. ابزار دستور لغو نشست نیز دارد. این توکن را در چت، GitHub، آدرس URL یا عکس قرار ندهید. ابزار محلی در مرورگر واقعی کاربر هنوز آزموده نشده است. داده آنلاین جدید را پیش از انتقال نهایی تغییر ندهید مگر برای تست کنترل‌شده، زیرا اطلاعات سایت قدیمی هنوز مرجع است. ورود واقعی کاربران با رمز عبور پیاده‌سازی/تأیید نشده است.
+
+## آزمون و محدودیت‌ها
+۶۶ آزمون Node/SQLite محلی: ۱۷ عمومی، ۳۲ عملیات، ۷ گزارش، ۱۰ ورود اطلاعات. شبیه‌سازی D1 است؛ نه تست Workerd یا محیط آنلاین. گزارش تطبیق منبع در docs/FEATURE-AUDIT-FA.txt و شمارش‌ها در docs/RECONCILIATION.json موجود است. داده‌های کامل ۷۳ حساب و ۴۲۹ پیش‌بینی در فایل ورودی وجود ندارند؛ ۴۷ مورد در انتظار نتیجه باید هنگام انتقال نهایی حفظ شوند. آمار ۷۴۱ پیش‌بینی فصل ۱۴۰۴ جداست. فایل‌های محرمانه، سوابق بازدید، رسانه، پشتیبانی و دستیار هنوز منتقل نشده‌اند. هیچ رمز یا اطلاعات خصوصی کاربران را در GitHub یا گفتگو قرار ندهید. از تغییر دامنه اصلی خودداری کنید.

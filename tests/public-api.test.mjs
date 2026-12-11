@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 import worker from '../src/index.js';
 const sqlite=new DatabaseSync(':memory:');
 sqlite.exec('PRAGMA foreign_keys=ON');
-for(const f of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>/^000[1-9]_/.test(f)).sort()) sqlite.exec(readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));
+for(const f of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>/^(000[1-9]|0011)_/.test(f)).sort()) sqlite.exec(readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));
 const DB={prepare(sql){let p=[];const stmt=sqlite.prepare(sql);return {bind(...v){p=v;return this;},async all(){return {results:stmt.all(...p)};},async first(){return stmt.get(...p)||null;}};},async batch(stmts){return Promise.all(stmts.map(s=>s.all()));}};
 let count=0;
 async function test(label,fn){await fn();count++;console.log('PASS',label);}
 const get=async(path,method='GET')=>{const r=await worker.fetch(new Request('https://example.invalid'+path,{method}),{DB});return {status:r.status,data:await r.json()};};
-await test('empty schema health',async()=>{const r=await get('/api/health');assert.equal(r.status,200);assert.equal(r.data.found.tables,44);assert.equal(r.data.schema_ready,true);});
+await test('empty schema health',async()=>{const r=await get('/api/health');assert.equal(r.status,200);assert.equal(r.data.found.tables,46);assert.equal(r.data.schema_ready,true);});
 await test('empty seasons',async()=>assert.deepEqual((await get('/api/seasons')).data.seasons,[]));
 sqlite.exec(`INSERT INTO seasons VALUES (1404,'old',1),(1405,'new',1),(1406,'hidden',0);
 INSERT INTO teams(id,season_id,name) VALUES ('a',1405,'Alpha'),('b',1405,'Beta'),('c',1404,'Old A'),('d',1404,'Old B'),('e',1406,'Hidden A');

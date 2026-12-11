@@ -1,0 +1,31 @@
+import {DatabaseSync} from 'node:sqlite';import {readFileSync,readdirSync} from 'node:fs';import {spawnSync} from 'node:child_process';import assert from 'node:assert/strict';import {createAuth} from '../src/auth.js';import worker from '../src/index.js';
+const sqlite=new DatabaseSync(':memory:');sqlite.exec('PRAGMA foreign_keys=ON');for(const f of readdirSync(new URL('../migrations/',import.meta.url)).sort())sqlite.exec(readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));
+const DB={prepare(q){const st=sqlite.prepare(q);let p=[];return {bind(...v){p=v;return this;},async all(){return {results:st.all(...p)};},async first(){return st.get(...p)||null;}};},async batch(q){sqlite.exec('BEGIN');try{const a=[];for(const s of q)a.push(await s.all());sqlite.exec('COMMIT');return a;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
+const password='Kaliga-V3-TEST-only!',hash='$2y$10$PSqxjiKSZX91CdyonWfdzOhR.JfaWZio.IZsMi3y8kLNaWzDdPPKK';
+// Actual crypto oracle: local Python bcrypt, NOT the production JS library or Workers runtime.
+function py(action,p,h){const r=spawnSync(process.env.KALIGA_TEST_PYTHON||'python3',['-c',`import bcrypt,json,sys\na,p,h=json.load(sys.stdin)\nprint(json.dumps(bcrypt.checkpw(p.encode(),h.encode()) if a=='compare' else bcrypt.hashpw(p.encode(),bcrypt.gensalt(rounds=10)).decode()))`],{input:JSON.stringify([action,p,h]),encoding:'utf8'});if(r.status!==0)throw Error('Python bcrypt unavailable');return JSON.parse(r.stdout);}
+const auth=createAuth({compare:(p,h)=>py('compare',p,h),hash:p=>py('hash',p,'')});
+let n=0;const test=async(t,fn)=>{await fn();console.log('PASS',t);n++;};
+const env={DB};async function req(a,b,options={}){let headers={'CF-Connecting-IP':'192.0.2.10','Content-Type':'application/json',...(options.headers||{})};let r=await auth(new Request('https://test.invalid/api/auth/'+a,{method:options.method||'POST',headers,body:b===undefined?undefined:JSON.stringify(b)}),{...env,...options.env},'/api/auth/'+a);return {status:r.status,data:await r.json()};}
+const login=(name='member',role='member',p=password)=>req('login',{username:name,role,password:p});
+await test('login blocked before transfer',async()=>assert.equal((await login()).data.error,'MIGRATION_INCOMPLETE'));
+const t=new Date().toISOString();sqlite.exec("UPDATE season_archive_snapshots SET payload=json_set(payload,'$.accounts_imported',json('true'),'$.predictions_imported',json('true')) WHERE source_key='v3_initial_import'; INSERT INTO accounts(id) VALUES('m'),('a'),('s'); INSERT INTO member_profiles(user_id,username,phone,status) VALUES('m','member','09111111111','active'),('s','suspended','09222222222','suspended'); INSERT INTO admins(user_id,username) VALUES('a','admin'); INSERT INTO season_members(season_id,user_id) VALUES(1405,'m'),(1405,'s');");for(const id of ['m','a','s'])sqlite.prepare('INSERT INTO account_credentials(user_id,password_hash) VALUES(?,?)').run(id,hash);
+let member,admin;
+await test('correct legacy bcrypt password logs in',async()=>{const r=await login();assert.equal(r.status,200,JSON.stringify(r));member=r.data.token;assert.match(member,/^[a-f0-9]{64}$/);assert.ok(!JSON.stringify(r).includes(hash));});
+await test('wrong password rejected',async()=>assert.equal((await login('member','member','wrong')).status,401));
+await test('unknown user same error',async()=>assert.equal((await login('unknown')).data.error,'INVALID_LOGIN'));
+await test('suspended user rejected',async()=>assert.equal((await login('suspended')).status,401));
+await test('role cannot be forged',async()=>assert.equal((await login('member','admin')).status,401));
+await test('admin login',async()=>{const r=await login('admin','admin');assert.equal(r.status,200);admin=r.data.token;});
+async function api(path,token){const r=await worker.fetch(new Request('https://test.invalid'+path,{headers:{Authorization:'Bearer '+token}}),env);return r.status;}
+await test('real member route accepts issued token',async()=>assert.equal(await api('/api/member/seasons/1405/summary',member),200));
+await test('member denied admin route',async()=>assert.equal(await api('/api/admin/seasons',member),403));
+await test('admin route accepts admin token',async()=>assert.equal(await api('/api/admin/seasons',admin),200));
+await test('token only stored hashed',()=>{assert.equal(sqlite.prepare('SELECT count(*) n FROM api_sessions WHERE token_hash=?').get(member).n,0);});
+await test('logout revokes token',async()=>{assert.equal((await req('logout',undefined,{headers:{Authorization:'Bearer '+member}})).status,200);assert.equal(await api('/api/member/seasons/1405/summary',member),401);});
+await test('cross-origin login refused',async()=>assert.equal((await req('login',{username:'member',role:'member',password},{headers:{Origin:'https://other.invalid'}})).status,403));
+await test('registration blocked by default',async()=>assert.equal((await req('register',{username:'newuser',phone:'09333333333',password})).status,403));
+await test('registration, normalized Persian digits and membership',async()=>{const r=await req('register',{username:'New_۱۲',phone:'۰۹۳۳۳۳۳۳۳۳۳',password},{env:{KALIGA_ENABLE_REGISTRATION:'yes'}});assert.equal(r.status,201,JSON.stringify(r));assert.equal(sqlite.prepare("SELECT count(*) n FROM member_profiles p JOIN season_members s ON s.user_id=p.user_id WHERE p.username='new_12' AND s.season_id=1405").get().n,1);assert.equal(sqlite.prepare('SELECT count(*) n FROM season_members WHERE season_id=1404').get().n,0);});
+await test('reject >72 UTF-8 byte password, not silent truncation',async()=>assert.equal((await req('register',{username:'new_2',phone:'09444444444',password:'آ'.repeat(40)},{env:{KALIGA_ENABLE_REGISTRATION:'yes'}})).status,400));
+await test('bounded login attempts',async()=>{let r;for(let i=0;i<9;i++)r=await login('ratelimit','member','wrong');assert.equal(r.status,429);});
+console.log(`${n} auth tests passed (Python bcrypt oracle; Workers not tested)`);

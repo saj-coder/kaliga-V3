@@ -14,8 +14,17 @@ $('go').onclick=async()=>{
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').textContent);$('message').textContent='نتیجه کپی شد.';}catch{$('message').textContent='متن نتیجه را دستی کپی کن.';}};
 $('make').onclick=()=>{const a=crypto.getRandomValues(new Uint8Array(32));$('key').value=Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');$('key').type='text';$('key').select();$('message').textContent='این کلید را فقط برای تنظیم محرمانه کلادفلر کپی کن. آن را برای کسی نفرست.';};
 function parseSnapshot(text){text=text.replace(/^\uFEFF/,'').trim();if(text.startsWith('{'))return JSON.parse(text);const m=text.match(/^"?snapshot"?\r?\n([\s\S]+)$/);if(!m)throw Error('CSV header');const field=m[1].trim();if(field.startsWith('"')&&field.endsWith('"'))return JSON.parse(field.slice(1,-1).replace(/""/g,'"'));return JSON.parse(field);}
-$('dry').onclick=async()=>{
-  const key=$('key').value.trim(),file=$('snapshot').files[0];if(!/^[A-Za-z0-9_-]{32,128}$/.test(key)||!file||file.size>2*1024*1024){$('message').textContent='کلید و فایل معتبر لازم است.';return;}
-  $('dry').disabled=true;$('key').value='';$('key').type='password';$('result').textContent='';
-  try{const snapshot=parseSnapshot(await file.text());const r=await fetch('/api/maintenance/transfer-dry-run',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(snapshot),cache:'no-store'});$('result').textContent=JSON.stringify(await r.json(),null,2);$('message').textContent='فقط گزارش بدون اطلاعات فردی نمایش داده شد.';$('copy').disabled=false;}catch{$('message').textContent='فایل یا ارتباط معتبر نیست.';}finally{$('dry').disabled=false;$('snapshot').value='';}
-};
+let approvedFile=null;
+$('snapshot').onchange=()=>{approvedFile=null;$('commit').disabled=true;};
+async function privateTransfer(commit){
+ const key=$('key').value.trim(),file=$('snapshot').files[0];
+ if(!/^[A-Za-z0-9_-]{32,128}$/.test(key)||!file||file.size>2*1024*1024){$('message').textContent='کلید و فایل معتبر لازم است.';return;}
+ if(commit&&(approvedFile!==file||!confirm('آیا ثبت و ویرایش اطلاعات در سایت قدیمی واقعاً متوقف شده و نسخه پشتیبان امن داری؟'))){return;}
+ $('dry').disabled=true;$('commit').disabled=true;$('key').type='password';$('result').textContent='';
+ try{const snapshot=parseSnapshot(await file.text());const headers={Authorization:'Bearer '+key,'Content-Type':'application/json'};if(commit)headers['X-Confirm-Frozen']='YES-SOURCE-IS-FROZEN';const r=await fetch('/api/maintenance/transfer-'+(commit?'commit':'dry-run'),{method:'POST',headers,body:JSON.stringify(snapshot),cache:'no-store',redirect:'error'});const result=await r.json();$('result').textContent=JSON.stringify(result,null,2);$('copy').disabled=false;
+ if(!commit&&r.ok&&result.ok){approvedFile=file;const ready=await fetch('/api/maintenance/ready',{method:'POST',headers:{'X-Kaliga-Probe-Key':key},cache:'no-store',redirect:'error'});const info=await ready.json();$('commit').disabled=!(info.ok&&info.private_commit_enabled&&snapshot.format==='kaliga-private-v2');$('message').textContent='تطبیق انجام شد؛ فقط گزارش بدون اطلاعات فردی را ارسال کنید.';}else{$('message').textContent=commit&&result.ok?'ثبت نهایی انجام شد.':'تطبیق یا ثبت ناموفق بود؛ فقط گزارش را ارسال کنید.';}
+ if(commit){$('key').value='';$('snapshot').value='';approvedFile=null;}
+ }catch{$('message').textContent='فایل یا ارتباط معتبر نیست.';approvedFile=null;}
+ finally{$('dry').disabled=false;}
+}
+$('dry').onclick=()=>privateTransfer(false);$('commit').onclick=()=>privateTransfer(true);

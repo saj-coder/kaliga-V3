@@ -36,9 +36,9 @@ export async function maintenance(request,env,path){
       const commit=action==='transfer-commit';if(commit&&(env.KALIGA_ALLOW_PRIVATE_IMPORT!=='yes'||request.headers.get('X-Confirm-Frozen')!=='YES-SOURCE-IS-FROZEN'))return reply({ok:false,error:'Import not enabled'},403);
       if(!/^application\/json(?:;|$)/i.test(request.headers.get('content-type')||''))return reply({ok:false,error:'JSON required'},415);
       const reader=request.body?.getReader();if(!reader)return reply({ok:false,error:'No snapshot'},400);let bytes=0,parts=[];while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.length;if(bytes>1048576){await reader.cancel();return reply({ok:false,error:'Snapshot too large'},413);}parts.push(value);}const buf=new Uint8Array(bytes);let i=0;for(const part of parts){buf.set(part,i);i+=part.length;}
-      try{return reply(await transfer(env.DB,JSON.parse(new TextDecoder().decode(buf)),commit));}catch(e){return reply({ok:false,error:typeof e?.code==='string'&&/^[A-Z_]+$/.test(e.code)?e.code:'Transfer rejected; no partial commit'},409);}
+      try{const snapshot=JSON.parse(new TextDecoder().decode(buf));if(commit&&snapshot?.format!=='kaliga-private-v2')return reply({ok:false,error:'CREDENTIAL_SNAPSHOT_REQUIRED'},409);return reply(await transfer(env.DB,snapshot,commit));}catch(e){return reply({ok:false,error:typeof e?.code==='string'&&/^[A-Z_]+$/.test(e.code)?e.code:'Transfer rejected; no partial commit'},409);}
     }
-    if(action==='ready')return reply({ok:true,kv:!!env.KALIGA_FILES,mode:'synthetic-only',probe_version:'0.8.1'});
+    if(action==='ready')return reply({ok:true,kv:!!env.KALIGA_FILES,mode:'synthetic-only',probe_version:'0.8.1',private_commit_enabled:env.KALIGA_ALLOW_PRIVATE_IMPORT==='yes'});
     if(action==='bcrypt-good'||action==='bcrypt-bad'){
       const bcrypt=(await import('bcryptjs')).default;
       const valid=bcrypt.compareSync(action==='bcrypt-good'?password:password+'wrong',hash);
