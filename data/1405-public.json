@@ -1,0 +1,3640 @@
+{
+  "export_info": {
+    "season": 1405,
+    "exported_at": "2026-12-12T10:34:50.51025+03:30"
+  },
+  "teams": [
+    {
+      "id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "bio": "احمد جعفری،\nعلیرضا نبوی،\nسهیل موسوی،\nخسرو جعفری،\nعبدالله جعفری،\nمهدی (نصرالله) جعفری،\nمرتضی جعفری،\nعلی احمدیان،\nامیر علی جعفری",
+      "city": "چاشم",
+      "name": "شهید فریدون جعفری",
+      "coach": "محمد جعفری",
+      "logo_path": "teams/d851c340-64b8-4504-a1f8-3db67d3807ff.jpg",
+      "created_at": "2026-11-03T12:08:03.534389+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "bio": "علی قادری، \nسید محمدعلی موسوی،\nسید محمدعلی نبوی،\nسید حسن نبوی،\nسید سهراب نبوی،\nمحمدحسین قادری،\nابوالفضل قادری،\nابوالفضل عباسیان،\nپرهام اصغری،\nسید محمدکمال نبوی،",
+      "city": "چاشم",
+      "name": "هم‌کلاسی‌های 67",
+      "coach": "علی قادری",
+      "logo_path": "teams/a0d77307-e923-41b1-a65b-5f1c81af3e25.jpg",
+      "created_at": "2026-10-29T21:15:34.721546+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "bio": "سعید جعفری،\nاسماعیل احمدیان،\nعلی‌سام احمدیان،\nفردین احمدیان،\nابوالفضل احمدیان،\nسید حسن نبوی،\nآرمین ذولفقاری نیا،\nحسام جعفری،",
+      "city": "چاشم",
+      "name": "زنده‌یاد مجید جعفری",
+      "coach": "رضی عمادی",
+      "logo_path": "teams/15c9938f-a8a4-48df-9a62-a4e827ce0124.jpg",
+      "created_at": "2026-10-30T10:59:08.804873+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "bio": "سید سعید نبوی، \nسید عماد نبوی، \nربیع الله احمدیان، \nسید فرزاد نبوی، \nسید محمد نبوی، \nسید صمد نبوی، \nسید سینا نبوی، \nسید سمیر نبوی،",
+      "city": "چاشم",
+      "name": "کافه لوین",
+      "coach": "سید رمضان نبوی",
+      "logo_path": "teams/02ef7183-e69b-480f-8f9b-d4af8ea615a5.jpg",
+      "created_at": "2026-11-01T10:42:38.652741+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "bio": "سید نورالله نبوی،\nسید محمد نبوی،\nسید محمدرضا نبوی،\nسید حامد نبوی،\nاصغر قادری،\nسید کمال موسوی،\nعلی رحیمیان،\nپوریا طالبی،\nسید محمدکریم نبوی،\nسید سپهر نبوی",
+      "city": "چاشم",
+      "name": "نیزوا",
+      "coach": "سید محمد نبوی",
+      "logo_path": "teams/e8c7a3e5-6c21-4be5-acd7-6e24c9b66203.jpg",
+      "created_at": "2026-11-01T14:19:08.341537+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "bio": "علی احمدیان، \nسید سبحان عمادی،\nامیرحسین احمدیان،\nمحمدطاهر احمدیان،\nمرتضی پیروزه،\nسامان علیزاده،\nعلی ملک پور،\nباقر جعفری",
+      "city": "چاشم",
+      "name": "چالدشت",
+      "coach": "سید مهدی موسوی",
+      "logo_path": "teams/555ad475-224a-4a66-bd86-1dfd15b44586.jpg",
+      "created_at": "2026-11-03T12:41:38.365039+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "bio": "امیر جعفری،\nمهدیار جعفری،\nسید ایلیا نبوی،\nارش قادری،\nعارف قادری،\nامیر قادری،\nماهان قادری،\nمصطفی قادری،\nمهدی قادری",
+      "city": "چاشم",
+      "name": "خانه رنگی",
+      "coach": "عباس قادری",
+      "logo_path": "teams/35ef645a-430f-468d-b262-35eae603dabb.jpg",
+      "created_at": "2026-11-02T20:04:57.743812+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "bio": "احمد جعفری،\nکمال جعفری،\nسیروس جعفری،\nپرهام جعفری،\nعارف جعفری،\nامیر خادم،\nامیرحسین صفایی،\nبهزاد رضائیان،\nسید حسین نبوی،",
+      "city": "چاشم",
+      "name": "زنده‌یاد بهمن و مصطفی جعفری",
+      "coach": "جمال جعفری",
+      "logo_path": "teams/59872288-009a-47b5-85b5-85da39df0933.jpg",
+      "created_at": "2026-11-01T14:22:01.093555+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "bio": "سید حسین نبوی،\nسید حسن نبوی،\nسید علیرضا موسوی، \nسید محمد نبوی،\nسید اسماعیل نبوی، \nاشکان عابدینی، \nعلی عابدینی،\nامیررضا نظری",
+      "city": "چاشم",
+      "name": "بوردر",
+      "coach": "سید مهدی نبوی",
+      "logo_path": "teams/1444428e-55b0-4da6-8e86-572c956aac8d.jpg",
+      "created_at": "2026-11-02T20:02:29.985225+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "bio": "فتح‌الله جعفری،\nسید محمود نبوی،\nسعید جعفری،\nسید مهرداد نبوی،\nسید ابوالفضل نبوی،\nسید جواد متولیان،\nمحمد حسینی،\nطاها جعفری،\nسید سروش نبوی",
+      "city": "چاشم",
+      "name": "جوانان چاشم",
+      "coach": "سید کاظم نبوی",
+      "logo_path": "teams/d64de080-de5d-49b6-9345-6bf6298d255a.jpg",
+      "created_at": "2026-11-03T12:43:28.084642+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "bio": "سید علی نبوی،\nسید محمد نبوی،\nابراهیم احمدیان،\nسینا احمدیان،\nسید علی‌اکبر عمادی،\nابوالفضل طیبی،\nاشکان قادری،\nصادق قادری،\nسید محمدرضا نبوی",
+      "city": "چاشم",
+      "name": "اتحاد",
+      "coach": "سید محمود نبوی",
+      "logo_path": "teams/e67eaffd-ed55-4f62-a7a1-9a97dc7f0e13.jpg",
+      "created_at": "2026-11-01T10:21:16.074442+03:30",
+      "short_name": "",
+      "display_order": 100
+    },
+    {
+      "id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "bio": "هادی جعفری،\nروح الله نبوی، \nمتین قادری،\nمیثم قلی زاده،\nسروش بیدوختی،\nعلی نبوی،\nامیررضا رضائیان،\nکسری عرب عامری",
+      "city": "چاشم",
+      "name": "گروه 18",
+      "coach": "علی‌رضا قادری",
+      "logo_path": "teams/34795039-ad2e-4ed3-a573-a0d31f4364d6.jpg",
+      "created_at": "2026-11-01T10:25:08.521959+03:30",
+      "short_name": "",
+      "display_order": 100
+    }
+  ],
+  "matches": [
+    {
+      "id": "a9f0c1f3-3eb3-44ff-8ff0-5a0dc760e80e",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": null,
+      "match_date": "2027-01-15",
+      "round_label": "هفته یازدهم",
+      "week_number": 11,
+      "away_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": null,
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "07ce9856-dad5-4fc2-b753-62e9318e9a16",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-08T14:00:00+03:30",
+      "match_date": "2027-01-08",
+      "round_label": "هفته دهم",
+      "week_number": 10,
+      "away_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "home_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "kickoff_time": "14:00:00",
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "ab303b45-20db-4ece-a426-6277d20a160f",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-01T19:00:00+03:30",
+      "match_date": "2027-01-01",
+      "round_label": "هفته نهم",
+      "week_number": 9,
+      "away_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "home_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "kickoff_time": "19:00:00",
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "e5279e9a-c9b2-4b65-973e-e69d9253908c",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-25T16:00:00+03:30",
+      "match_date": "2026-12-25",
+      "round_label": "هفته هشتم",
+      "week_number": 8,
+      "away_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "home_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "kickoff_time": "16:00:00",
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "77558ae0-aa04-4bae-9bed-f483f4389ad0",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-08T18:00:00+03:30",
+      "match_date": "2027-01-08",
+      "round_label": "هفته دهم",
+      "week_number": 10,
+      "away_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "home_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "kickoff_time": "18:00:00",
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "b49efc37-8847-4002-971a-61222702b3af",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-18T17:00:00+03:30",
+      "match_date": "2026-12-18",
+      "round_label": "هفته هفتم",
+      "week_number": 7,
+      "away_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "home_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "kickoff_time": "17:00:00",
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "4844e9d0-fb52-4225-a0c6-5bbe7e676952",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": null,
+      "match_date": "2027-01-15",
+      "round_label": "هفته یازدهم",
+      "week_number": 11,
+      "away_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "home_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "kickoff_time": null,
+      "match_number": 2,
+      "predictions_locked": false
+    },
+    {
+      "id": "a820c980-557a-4a75-89e0-ff16e5c39178",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-25T19:00:00+03:30",
+      "match_date": "2026-12-25",
+      "round_label": "هفته هشتم",
+      "week_number": 8,
+      "away_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "home_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "kickoff_time": "19:00:00",
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "278ec76e-0fa3-437e-8726-24c3f2816615",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-01T17:00:00+03:30",
+      "match_date": "2027-01-01",
+      "round_label": "هفته نهم",
+      "week_number": 9,
+      "away_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "home_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "kickoff_time": "17:00:00",
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "bd3d049a-8b5c-4d4d-9988-f9d4842814d2",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-18T18:00:00+03:30",
+      "match_date": "2026-12-18",
+      "round_label": "هفته هفتم",
+      "week_number": 7,
+      "away_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "home_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "kickoff_time": "18:00:00",
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "687a362b-e19c-4a62-912f-0849abbdac3d",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": null,
+      "match_date": "2027-01-15",
+      "round_label": "هفته یازدهم",
+      "week_number": 11,
+      "away_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "home_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "kickoff_time": null,
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "0ca68f73-a42d-40e9-aaee-d64c02a0f4b9",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-01T14:00:00+03:30",
+      "match_date": "2027-01-01",
+      "round_label": "هفته نهم",
+      "week_number": 9,
+      "away_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "home_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "kickoff_time": "14:00:00",
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "f5712ad2-a898-4446-85f4-f86b74b8e4e8",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-18T15:00:00+03:30",
+      "match_date": "2026-12-18",
+      "round_label": "هفته هفتم",
+      "week_number": 7,
+      "away_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "home_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "kickoff_time": "15:00:00",
+      "match_number": 2,
+      "predictions_locked": false
+    },
+    {
+      "id": "2e0ca9b1-7f4d-4795-9aab-3a545d0dd35b",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-18T16:00:00+03:30",
+      "match_date": "2026-12-18",
+      "round_label": "هفته هفتم",
+      "week_number": 7,
+      "away_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "home_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "kickoff_time": "16:00:00",
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "8b670e43-7dd9-499f-89ff-3a552de6e0b8",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-08T15:00:00+03:30",
+      "match_date": "2027-01-08",
+      "round_label": "هفته دهم",
+      "week_number": 10,
+      "away_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "home_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "kickoff_time": "15:00:00",
+      "match_number": 2,
+      "predictions_locked": false
+    },
+    {
+      "id": "553cd9b3-4811-4ed9-804c-fac697c9e0b9",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-25T15:00:00+03:30",
+      "match_date": "2026-12-25",
+      "round_label": "هفته هشتم",
+      "week_number": 8,
+      "away_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": "15:00:00",
+      "match_number": 2,
+      "predictions_locked": false
+    },
+    {
+      "id": "2c4fd919-b592-444b-9721-b0e1ac42cb41",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-08T17:00:00+03:30",
+      "match_date": "2027-01-08",
+      "round_label": "هفته دهم",
+      "week_number": 10,
+      "away_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": "17:00:00",
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "490ed21b-9853-44c3-b20c-8fb3a934893d",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-01T15:00:00+03:30",
+      "match_date": "2027-01-01",
+      "round_label": "هفته نهم",
+      "week_number": 9,
+      "away_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "home_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "kickoff_time": "15:00:00",
+      "match_number": 2,
+      "predictions_locked": false
+    },
+    {
+      "id": "c77a56da-1b7b-4436-9ca8-fffaba00bf7f",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-25T17:00:00+03:30",
+      "match_date": "2026-12-25",
+      "round_label": "هفته هشتم",
+      "week_number": 8,
+      "away_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "home_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "kickoff_time": "17:00:00",
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "2ad43e48-8941-428c-8889-5031cf6370ef",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": null,
+      "match_date": "2027-01-15",
+      "round_label": "هفته یازدهم",
+      "week_number": 11,
+      "away_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "home_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "kickoff_time": null,
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "d1bd3a0b-3eba-4995-abdd-46a50a4394e7",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-25T18:00:00+03:30",
+      "match_date": "2026-12-25",
+      "round_label": "هفته هشتم",
+      "week_number": 8,
+      "away_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "home_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "kickoff_time": "18:00:00",
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "1ac81e81-e602-4c56-92fb-efd8bfd42d6c",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-01T16:00:00+03:30",
+      "match_date": "2027-01-01",
+      "round_label": "هفته نهم",
+      "week_number": 9,
+      "away_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": "16:00:00",
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "234f460a-976e-4c8f-8592-aba86ce8de7e",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 1,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 1,
+      "kickoff_at": "2026-11-06T17:15:00+03:30",
+      "match_date": "2026-11-06",
+      "round_label": "هفته اول",
+      "week_number": 1,
+      "away_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "home_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "kickoff_time": "17:15:00",
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "3d6c1337-e2a6-4db5-bc85-b387b21a865a",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 4,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 1,
+      "kickoff_at": "2026-11-06T18:45:00+03:30",
+      "match_date": "2026-11-06",
+      "round_label": "هفته اول",
+      "week_number": 1,
+      "away_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "home_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "kickoff_time": "18:45:00",
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "a5c1c50e-c1e7-4ba8-85e1-338596d48d8e",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 1,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 4,
+      "kickoff_at": "2026-11-13T14:00:00+03:30",
+      "match_date": "2026-11-13",
+      "round_label": "هفته دوم",
+      "week_number": 2,
+      "away_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "home_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "kickoff_time": "14:00:00",
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "46be7b80-59a7-44db-850e-24e260c6c685",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 2,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 3,
+      "kickoff_at": "2026-11-13T15:00:00+03:30",
+      "match_date": "2026-11-13",
+      "round_label": "هفته دوم",
+      "week_number": 2,
+      "away_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": "15:00:00",
+      "match_number": 2,
+      "predictions_locked": false
+    },
+    {
+      "id": "5a778efd-e2f5-4d3e-b555-771c5f600f17",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 1,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 7,
+      "kickoff_at": "2026-11-13T18:00:00+03:30",
+      "match_date": "2026-11-13",
+      "round_label": "هفته دوم",
+      "week_number": 2,
+      "away_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "home_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "kickoff_time": "18:00:00",
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "1db010c8-4291-451d-b9bf-c2d5aec20987",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 3,
+      "kickoff_at": "2026-11-13T19:00:00+03:30",
+      "match_date": "2026-11-13",
+      "round_label": "هفته دوم",
+      "week_number": 2,
+      "away_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "home_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "kickoff_time": "19:00:00",
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "2a3d261e-4d59-427e-97fa-a4ee8fef2567",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 4,
+      "kickoff_at": "2026-11-20T15:00:00+03:30",
+      "match_date": "2026-11-20",
+      "round_label": "هفته سوم",
+      "week_number": 3,
+      "away_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "home_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "kickoff_time": "15:00:00",
+      "match_number": 2,
+      "predictions_locked": false
+    },
+    {
+      "id": "b7769f1c-4bff-4127-9875-a7ebc993b3b0",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 3,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 2,
+      "kickoff_at": "2026-11-20T16:00:00+03:30",
+      "match_date": "2026-11-20",
+      "round_label": "هفته سوم",
+      "week_number": 3,
+      "away_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": "16:00:00",
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "21aaf1c4-962b-4aa9-9b88-1bef49d00d04",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 1,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 1,
+      "kickoff_at": "2026-11-20T17:00:00+03:30",
+      "match_date": "2026-11-20",
+      "round_label": "هفته سوم",
+      "week_number": 3,
+      "away_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "home_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "kickoff_time": "17:00:00",
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "97854490-91df-4c58-a13b-ddb2e2933b0d",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 4,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 2,
+      "kickoff_at": "2026-11-20T18:00:00+03:30",
+      "match_date": "2026-11-20",
+      "round_label": "هفته سوم",
+      "week_number": 3,
+      "away_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "home_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "kickoff_time": "18:00:00",
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "863f41b2-b4d2-4498-a0b5-d67c00afb1eb",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 4,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 0,
+      "kickoff_at": "2026-11-27T14:00:00+03:30",
+      "match_date": "2026-11-27",
+      "round_label": "هفته چهارم",
+      "week_number": 4,
+      "away_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "home_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "kickoff_time": "14:00:00",
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "c8fb4d29-f87c-4023-9802-ddcef35a59d5",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 6,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 0,
+      "kickoff_at": "2026-11-27T15:00:00+03:30",
+      "match_date": "2026-11-27",
+      "round_label": "هفته چهارم",
+      "week_number": 4,
+      "away_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "home_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "kickoff_time": "15:00:00",
+      "match_number": 2,
+      "predictions_locked": false
+    },
+    {
+      "id": "74437d53-bf9d-443b-9828-207dcc66fdd0",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 2,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 3,
+      "kickoff_at": "2026-11-27T16:00:00+03:30",
+      "match_date": "2026-11-27",
+      "round_label": "هفته چهارم",
+      "week_number": 4,
+      "away_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "home_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "kickoff_time": "16:00:00",
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "31afaea9-ddca-4f0a-894f-1602d691bb88",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 4,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 2,
+      "kickoff_at": "2026-11-27T19:00:00+03:30",
+      "match_date": "2026-11-27",
+      "round_label": "هفته چهارم",
+      "week_number": 4,
+      "away_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "home_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "kickoff_time": "19:00:00",
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "c3a0038f-ae25-4176-b0b4-d60f0e20ab76",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 5,
+      "kickoff_at": "2026-12-04T16:00:00+03:30",
+      "match_date": "2026-12-04",
+      "round_label": "هفته پنجم",
+      "week_number": 5,
+      "away_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "home_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "kickoff_time": "16:00:00",
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "2a76f2ee-db82-4c62-850a-ae990ff474fb",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 8,
+      "kickoff_at": "2026-12-04T17:00:00+03:30",
+      "match_date": "2026-12-04",
+      "round_label": "هفته پنجم",
+      "week_number": 5,
+      "away_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "home_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "kickoff_time": "17:00:00",
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "169b538b-51ba-46f1-b335-261d50d12bab",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 2,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 0,
+      "kickoff_at": "2026-12-04T19:00:00+03:30",
+      "match_date": "2026-12-04",
+      "round_label": "هفته پنجم",
+      "week_number": 5,
+      "away_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "home_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "kickoff_time": "19:00:00",
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "0eab525e-d810-48c5-8a5f-5233170565a9",
+      "venue": "سالن صحافی",
+      "status": "finished",
+      "published": true,
+      "away_score": 1,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 0,
+      "kickoff_at": "2026-12-11T14:15:00+03:30",
+      "match_date": "2026-12-11",
+      "round_label": "هفته ششم",
+      "week_number": 6,
+      "away_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "home_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "kickoff_time": "14:15:00",
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "dba97b9d-0015-4b09-afb8-d4e8cc773648",
+      "venue": "سالن صحافی",
+      "status": "finished",
+      "published": true,
+      "away_score": 1,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 2,
+      "kickoff_at": "2026-12-11T13:30:00+03:30",
+      "match_date": "2026-12-11",
+      "round_label": "هفته ششم",
+      "week_number": 6,
+      "away_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "home_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "kickoff_time": "13:30:00",
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "60ce3c5e-b7cd-4d6f-894d-e588438746e8",
+      "venue": "سالن صحافی",
+      "status": "finished",
+      "published": true,
+      "away_score": 2,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 1,
+      "kickoff_at": "2026-12-11T15:00:00+03:30",
+      "match_date": "2026-12-11",
+      "round_label": "هفته ششم",
+      "week_number": 6,
+      "away_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "home_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "kickoff_time": "15:00:00",
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "59587cf5-cddc-4ee7-9320-8c7991f32b7f",
+      "venue": "سالن صحافی",
+      "status": "finished",
+      "published": true,
+      "away_score": 1,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 2,
+      "kickoff_at": "2026-12-11T15:45:00+03:30",
+      "match_date": "2026-12-11",
+      "round_label": "هفته ششم",
+      "week_number": 6,
+      "away_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": "15:45:00",
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "9f755b5e-31b8-4b15-af8a-737e73e4c1d6",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-18T19:00:00+03:30",
+      "match_date": "2026-12-18",
+      "round_label": "هفته هفتم",
+      "week_number": 7,
+      "away_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "home_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "kickoff_time": "19:00:00",
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "a0f424c8-69c5-4f1c-af68-48e8ee3f5bbc",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": null,
+      "match_date": "2027-01-15",
+      "round_label": "هفته یازدهم",
+      "week_number": 11,
+      "away_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "home_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "kickoff_time": null,
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "8cfa1a78-11cb-4f1e-99ed-a68fba972c93",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-08T19:00:00+03:30",
+      "match_date": "2027-01-08",
+      "round_label": "هفته دهم",
+      "week_number": 10,
+      "away_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "home_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "kickoff_time": "19:00:00",
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "9e56e68d-79c4-4031-80fb-231da6045583",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-01T18:00:00+03:30",
+      "match_date": "2027-01-01",
+      "round_label": "هفته نهم",
+      "week_number": 9,
+      "away_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "home_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "kickoff_time": "18:00:00",
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "1ab16a0e-78e4-4028-8827-ca9ba0e3faf9",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-18T14:00:00+03:30",
+      "match_date": "2026-12-18",
+      "round_label": "هفته هفتم",
+      "week_number": 7,
+      "away_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": "14:00:00",
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "7ae4558b-9147-4264-be05-54113b9baf76",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2026-12-25T14:00:00+03:30",
+      "match_date": "2026-12-25",
+      "round_label": "هفته هشتم",
+      "week_number": 8,
+      "away_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "home_team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "kickoff_time": "14:00:00",
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "37134657-5bc8-41e4-bb6e-c144e3dc7a91",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": "2027-01-08T16:00:00+03:30",
+      "match_date": "2027-01-08",
+      "round_label": "هفته دهم",
+      "week_number": 10,
+      "away_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "home_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "kickoff_time": "16:00:00",
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "c0c37737-349a-45ff-8116-a7b88cca6bd3",
+      "venue": "",
+      "status": "scheduled",
+      "published": true,
+      "away_score": null,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": null,
+      "kickoff_at": null,
+      "match_date": "2027-01-15",
+      "round_label": "هفته یازدهم",
+      "week_number": 11,
+      "away_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "home_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "kickoff_time": null,
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "e5528ce2-82e6-4e72-b95c-f8b41527ecf2",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 2,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 2,
+      "kickoff_at": "2026-11-06T15:45:00+03:30",
+      "match_date": "2026-11-06",
+      "round_label": "هفته اول",
+      "week_number": 1,
+      "away_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "home_team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "kickoff_time": "15:45:00",
+      "match_number": 2,
+      "predictions_locked": false
+    },
+    {
+      "id": "04d823a2-3496-49d5-9e5e-9e37508543a5",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 1,
+      "kickoff_at": "2026-11-06T16:30:00+03:30",
+      "match_date": "2026-11-06",
+      "round_label": "هفته اول",
+      "week_number": 1,
+      "away_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "home_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "kickoff_time": "16:30:00",
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "22d0ea8f-4339-42ea-863c-c736cf2453d1",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 3,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 0,
+      "kickoff_at": "2026-11-06T18:00:00+03:30",
+      "match_date": "2026-11-06",
+      "round_label": "هفته اول",
+      "week_number": 1,
+      "away_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "home_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "kickoff_time": "18:00:00",
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "8972b1ad-f7ac-4eeb-8529-dc0d1b13b886",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 2,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 4,
+      "kickoff_at": "2026-11-13T16:00:00+03:30",
+      "match_date": "2026-11-13",
+      "round_label": "هفته دوم",
+      "week_number": 2,
+      "away_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "home_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "kickoff_time": "16:00:00",
+      "match_number": 3,
+      "predictions_locked": false
+    },
+    {
+      "id": "19a79f66-72be-4f3a-af59-7ac08ed0febf",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 1,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 0,
+      "kickoff_at": "2026-11-13T17:00:00+03:30",
+      "match_date": "2026-11-13",
+      "round_label": "هفته دوم",
+      "week_number": 2,
+      "away_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "home_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "kickoff_time": "17:00:00",
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "c9c25f80-710e-4961-bac9-eaeab818e959",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 5,
+      "kickoff_at": "2026-11-20T14:00:00+03:30",
+      "match_date": "2026-11-20",
+      "round_label": "هفته سوم",
+      "week_number": 3,
+      "away_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "home_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "kickoff_time": "14:00:00",
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "dcf3a7cb-3d56-422a-988f-16665d412692",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 1,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 1,
+      "kickoff_at": "2026-11-20T19:00:00+03:30",
+      "match_date": "2026-11-20",
+      "round_label": "هفته سوم",
+      "week_number": 3,
+      "away_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "home_team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "kickoff_time": "19:00:00",
+      "match_number": 6,
+      "predictions_locked": false
+    },
+    {
+      "id": "95923247-695a-4f7a-9c77-3d4da15831d5",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 11,
+      "kickoff_at": "2026-11-06T15:00:00+03:30",
+      "match_date": "2026-11-06",
+      "round_label": "هفته اول",
+      "week_number": 1,
+      "away_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": "15:00:00",
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "7bc02595-ad98-4512-b76c-33d12247fb23",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 2,
+      "kickoff_at": "2026-11-27T17:00:00+03:30",
+      "match_date": "2026-11-27",
+      "round_label": "هفته چهارم",
+      "week_number": 4,
+      "away_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": "17:00:00",
+      "match_number": 4,
+      "predictions_locked": false
+    },
+    {
+      "id": "6eaa0f8b-b23e-4495-af72-e913b7ae5fa9",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 7,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 1,
+      "kickoff_at": "2026-11-27T18:00:00+03:30",
+      "match_date": "2026-11-27",
+      "round_label": "هفته چهارم",
+      "week_number": 4,
+      "away_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "home_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "kickoff_time": "18:00:00",
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "6234125b-3c2a-4cd4-8b00-7695ed77c743",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 4,
+      "kickoff_at": "2026-12-04T14:00:00+03:30",
+      "match_date": "2026-12-04",
+      "round_label": "هفته پنجم",
+      "week_number": 5,
+      "away_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "home_team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "kickoff_time": "14:00:00",
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "8e35619e-78f0-4cc0-a3c0-6fbc807ab80b",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 2,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 0,
+      "kickoff_at": "2026-12-04T18:00:00+03:30",
+      "match_date": "2026-12-04",
+      "round_label": "هفته پنجم",
+      "week_number": 5,
+      "away_team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "home_team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "kickoff_time": "18:00:00",
+      "match_number": 5,
+      "predictions_locked": false
+    },
+    {
+      "id": "9b3167cc-9ceb-4cdd-9195-e9b41228edc9",
+      "venue": "سالن دانشگاه پیام‌نور",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 3,
+      "kickoff_at": "2026-12-04T15:00:00+03:30",
+      "match_date": "2026-12-04",
+      "round_label": "هفته پنجم",
+      "week_number": 5,
+      "away_team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "home_team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "kickoff_time": "15:00:00",
+      "match_number": 2,
+      "predictions_locked": false
+    },
+    {
+      "id": "ac28f4ab-8ac4-444a-99d6-4a8a6550edc2",
+      "venue": "سالن صحافی",
+      "status": "finished",
+      "published": true,
+      "away_score": 9,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 1,
+      "kickoff_at": "2026-12-11T12:00:00+03:30",
+      "match_date": "2026-12-11",
+      "round_label": "هفته ششم",
+      "week_number": 6,
+      "away_team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "home_team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "kickoff_time": "12:00:00",
+      "match_number": 1,
+      "predictions_locked": false
+    },
+    {
+      "id": "77c873c4-d296-431f-9bca-b3e9f9a81bd6",
+      "venue": "سالن صحافی",
+      "status": "finished",
+      "published": true,
+      "away_score": 0,
+      "created_at": "2026-11-03T14:52:57.13555+03:30",
+      "home_score": 7,
+      "kickoff_at": "2026-12-11T12:45:00+03:30",
+      "match_date": "2026-12-11",
+      "round_label": "هفته ششم",
+      "week_number": 6,
+      "away_team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "home_team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "kickoff_time": "12:45:00",
+      "match_number": 2,
+      "predictions_locked": false
+    }
+  ],
+  "players": [
+    {
+      "id": "P001",
+      "name": "سید علی نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P002",
+      "name": "سید محمد نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P003",
+      "name": "ابراهیم احمدیان",
+      "active": true,
+      "jersey": 8,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P004",
+      "name": "سینا احمدیان",
+      "active": true,
+      "jersey": null,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P005",
+      "name": "سید علی اکبر عمادی",
+      "active": true,
+      "jersey": null,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P006",
+      "name": "ابوالفضل طیبی",
+      "active": true,
+      "jersey": 9,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P007",
+      "name": "اشکان قادری",
+      "active": true,
+      "jersey": 17,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P008",
+      "name": "صادق قادری",
+      "active": false,
+      "jersey": 99,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 1,
+      "through_week": 4
+    },
+    {
+      "id": "P009",
+      "name": "سید محمدرضا نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P010",
+      "name": "سید حسین نبوی",
+      "active": true,
+      "jersey": 8,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P011",
+      "name": "سید حسن نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P012",
+      "name": "سید علیرضا موسوی",
+      "active": true,
+      "jersey": 9,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P013",
+      "name": "سید محمد نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P014",
+      "name": "سید اسماعیل نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P015",
+      "name": "اشکان عابدینی",
+      "active": true,
+      "jersey": 10,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P016",
+      "name": "علی عابدینی",
+      "active": true,
+      "jersey": null,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P017",
+      "name": "امیررضا نظری",
+      "active": true,
+      "jersey": null,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P018",
+      "name": "فتح‌الله جعفری",
+      "active": true,
+      "jersey": null,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P019",
+      "name": "سید محمود نبوی",
+      "active": true,
+      "jersey": 7,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P020",
+      "name": "سعید جعفری",
+      "active": true,
+      "jersey": 11,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P021",
+      "name": "سید مهرداد نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P022",
+      "name": "سید ابوالفضل نبوی",
+      "active": true,
+      "jersey": 4,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P023",
+      "name": "سید جواد متولیان",
+      "active": true,
+      "jersey": 6,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P024",
+      "name": "محمد حسینی",
+      "active": true,
+      "jersey": 2,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P025",
+      "name": "طاها جعفری",
+      "active": true,
+      "jersey": 5,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P026",
+      "name": "سید سروش نبوی",
+      "active": true,
+      "jersey": 8,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P027",
+      "name": "علی احمدیان",
+      "active": true,
+      "jersey": null,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P028",
+      "name": "سید سبحان عمادی",
+      "active": true,
+      "jersey": null,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P029",
+      "name": "امیرحسین احمدیان",
+      "active": true,
+      "jersey": 10,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P030",
+      "name": "محمدطاهر احمدیان",
+      "active": true,
+      "jersey": null,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P031",
+      "name": "مرتضی پیروزه",
+      "active": true,
+      "jersey": null,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P032",
+      "name": "کیومرث (سامان) علی زاده",
+      "active": true,
+      "jersey": 11,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P033",
+      "name": "علی ملک پور",
+      "active": true,
+      "jersey": null,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P034",
+      "name": "امیر جعفری",
+      "active": true,
+      "jersey": 66,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P035",
+      "name": "مهدیار جعفری",
+      "active": true,
+      "jersey": 11,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P036",
+      "name": "سید ایلیا نبوی",
+      "active": true,
+      "jersey": 77,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P037",
+      "name": "آرش قادری",
+      "active": true,
+      "jersey": null,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P038",
+      "name": "عارف قادری",
+      "active": true,
+      "jersey": 99,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P039",
+      "name": "امیر قادری",
+      "active": true,
+      "jersey": 22,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P040",
+      "name": "ماهان قادری",
+      "active": true,
+      "jersey": 88,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P041",
+      "name": "مصطفی قادری",
+      "active": true,
+      "jersey": null,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P042",
+      "name": "مهدی قادری",
+      "active": true,
+      "jersey": null,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P043",
+      "name": "احمد جعفری",
+      "active": true,
+      "jersey": null,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P044",
+      "name": "کمال جعفری",
+      "active": true,
+      "jersey": 18,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P045",
+      "name": "سیروس جعفری",
+      "active": true,
+      "jersey": 14,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P046",
+      "name": "پرهام جعفری",
+      "active": true,
+      "jersey": 10,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P047",
+      "name": "عارف جعفری",
+      "active": true,
+      "jersey": 7,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P048",
+      "name": "امیر خادم",
+      "active": true,
+      "jersey": 11,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P049",
+      "name": "امیرحسین صفایی",
+      "active": true,
+      "jersey": 9,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P050",
+      "name": "بهزاد رضائیان",
+      "active": true,
+      "jersey": 88,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P051",
+      "name": "سید حسین نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P052",
+      "name": "سعید جعفری",
+      "active": true,
+      "jersey": 9,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P053",
+      "name": "اسماعیل احمدیان",
+      "active": true,
+      "jersey": 7,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P054",
+      "name": "علی سام احمدیان",
+      "active": true,
+      "jersey": 10,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P055",
+      "name": "فردین احمدیان",
+      "active": true,
+      "jersey": 11,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P056",
+      "name": "ابوالفضل احمدیان",
+      "active": true,
+      "jersey": 8,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P057",
+      "name": "سید حسن نبوی",
+      "active": true,
+      "jersey": 5,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P058",
+      "name": "آرمین ذوالفقاری نیا",
+      "active": true,
+      "jersey": null,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P059",
+      "name": "حسام جعفری",
+      "active": true,
+      "jersey": 4,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P060",
+      "name": "احمد جعفری",
+      "active": true,
+      "jersey": null,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P061",
+      "name": "سید علیرضا نبوی",
+      "active": true,
+      "jersey": 11,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P062",
+      "name": "سهیل موسوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P063",
+      "name": "خسرو جعفری",
+      "active": true,
+      "jersey": null,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P064",
+      "name": "عبدالله جعفری",
+      "active": true,
+      "jersey": null,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P065",
+      "name": "مهدی (نصرالله) جعفری",
+      "active": true,
+      "jersey": null,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P066",
+      "name": "مرتضی جعفری",
+      "active": true,
+      "jersey": null,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P067",
+      "name": "علی احمدیان",
+      "active": true,
+      "jersey": 8,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P068",
+      "name": "امیر علی جعفری",
+      "active": true,
+      "jersey": null,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P069",
+      "name": "سید سعید نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P070",
+      "name": "سید عماد (امید) نبوی",
+      "active": true,
+      "jersey": 5,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P071",
+      "name": "ربیع الله احمدیان",
+      "active": true,
+      "jersey": null,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P072",
+      "name": "سید فرزاد نبوی",
+      "active": true,
+      "jersey": 7,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P073",
+      "name": "سید محمد نبوی",
+      "active": true,
+      "jersey": 10,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P074",
+      "name": "سید صمد نبوی",
+      "active": true,
+      "jersey": 9,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P075",
+      "name": "سید سینا نبوی",
+      "active": true,
+      "jersey": 3,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P076",
+      "name": "سید سمیر نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P077",
+      "name": "هادی جعفری",
+      "active": true,
+      "jersey": 7,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P078",
+      "name": "روح الله نبوی",
+      "active": true,
+      "jersey": 10,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P079",
+      "name": "متین قادری",
+      "active": true,
+      "jersey": null,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P080",
+      "name": "میثم قلی زاده",
+      "active": true,
+      "jersey": 77,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P081",
+      "name": "سروش بیدوختی",
+      "active": true,
+      "jersey": null,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P082",
+      "name": "علی نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P083",
+      "name": "امیررضا رضائیان",
+      "active": true,
+      "jersey": 11,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P084",
+      "name": "کسری عرب عامری",
+      "active": true,
+      "jersey": null,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P085",
+      "name": "سید نورالله نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P086",
+      "name": "سید محمد نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P087",
+      "name": "سید محمدرضا نبوی",
+      "active": true,
+      "jersey": 8,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P088",
+      "name": "سید حامد نبوی",
+      "active": true,
+      "jersey": 16,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P089",
+      "name": "اصغر قادری",
+      "active": true,
+      "jersey": null,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P090",
+      "name": "سید کمال موسوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P091",
+      "name": "علی رحیمیان",
+      "active": true,
+      "jersey": null,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P092",
+      "name": "پوریا طالبی",
+      "active": true,
+      "jersey": 20,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P093",
+      "name": "سید محمدکریم نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P094",
+      "name": "سید سپهر نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P095",
+      "name": "علی قادری",
+      "active": true,
+      "jersey": null,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P096",
+      "name": "سید محمدعلی موسوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P097",
+      "name": "سید محمدعلی نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P098",
+      "name": "سید حسن نبوی",
+      "active": true,
+      "jersey": 7,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P099",
+      "name": "سید سهراب نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P100",
+      "name": "محمدحسین قادری",
+      "active": true,
+      "jersey": null,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P101",
+      "name": "ابوالفضل قادری",
+      "active": true,
+      "jersey": 77,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P102",
+      "name": "ابوالفضل عباسیان",
+      "active": true,
+      "jersey": null,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P103",
+      "name": "پرهام اصغری",
+      "active": true,
+      "jersey": null,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P104",
+      "name": "سید محمدکمال نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "from_week": 1,
+      "through_week": null
+    },
+    {
+      "id": "P105",
+      "name": "باقر جعفری",
+      "active": true,
+      "jersey": 5,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "from_week": 2,
+      "through_week": null
+    },
+    {
+      "id": "P106",
+      "name": "یاسر عمادی",
+      "active": true,
+      "jersey": 6,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "from_week": 4,
+      "through_week": null
+    },
+    {
+      "id": "P107",
+      "name": "مصطفی جعفری",
+      "active": true,
+      "jersey": 99,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 5,
+      "through_week": null
+    },
+    {
+      "id": "P108",
+      "name": "مصطفی خداداد",
+      "active": true,
+      "jersey": null,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "from_week": 6,
+      "through_week": null
+    },
+    {
+      "id": "P109",
+      "name": "محمد متین احمدیان",
+      "active": true,
+      "jersey": null,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "from_week": 6,
+      "through_week": null
+    },
+    {
+      "id": "P110",
+      "name": "میر عماد نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "from_week": 6,
+      "through_week": null
+    },
+    {
+      "id": "P111",
+      "name": "حسین نبوی",
+      "active": true,
+      "jersey": null,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "from_week": 6,
+      "through_week": null
+    },
+    {
+      "id": "P112",
+      "name": "مصطفی جعفری",
+      "active": true,
+      "jersey": null,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "from_week": 6,
+      "through_week": null
+    },
+    {
+      "id": "P113",
+      "name": "علی جعفری",
+      "active": true,
+      "jersey": null,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "from_week": 6,
+      "through_week": null
+    },
+    {
+      "id": "P114",
+      "name": "قنبر عمادی",
+      "active": true,
+      "jersey": null,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "from_week": 6,
+      "through_week": null
+    },
+    {
+      "id": "P115",
+      "name": "جواد عمادی",
+      "active": true,
+      "jersey": 1,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "from_week": 6,
+      "through_week": null
+    }
+  ],
+  "goals": [
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "95923247-695a-4f7a-9c77-3d4da15831d5",
+      "player_id": "P052"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "95923247-695a-4f7a-9c77-3d4da15831d5",
+      "player_id": "P053"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "95923247-695a-4f7a-9c77-3d4da15831d5",
+      "player_id": "P054"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "95923247-695a-4f7a-9c77-3d4da15831d5",
+      "player_id": "P055"
+    },
+    {
+      "goals": 3,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "95923247-695a-4f7a-9c77-3d4da15831d5",
+      "player_id": "P056"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "95923247-695a-4f7a-9c77-3d4da15831d5",
+      "player_id": "P057"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "95923247-695a-4f7a-9c77-3d4da15831d5",
+      "player_id": "P059"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "match_id": "e5528ce2-82e6-4e72-b95c-f8b41527ecf2",
+      "player_id": "P022"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "match_id": "e5528ce2-82e6-4e72-b95c-f8b41527ecf2",
+      "player_id": "P026"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "match_id": "e5528ce2-82e6-4e72-b95c-f8b41527ecf2",
+      "player_id": "P088"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "match_id": "e5528ce2-82e6-4e72-b95c-f8b41527ecf2",
+      "player_id": "P092"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "match_id": "04d823a2-3496-49d5-9e5e-9e37508543a5",
+      "player_id": "P067"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "match_id": "234f460a-976e-4c8f-8592-aba86ce8de7e",
+      "player_id": "P006"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "match_id": "234f460a-976e-4c8f-8592-aba86ce8de7e",
+      "player_id": "P029"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "3d6c1337-e2a6-4db5-bc85-b387b21a865a",
+      "player_id": "P035"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "3d6c1337-e2a6-4db5-bc85-b387b21a865a",
+      "player_id": "P038"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "match_id": "3d6c1337-e2a6-4db5-bc85-b387b21a865a",
+      "player_id": "P072"
+    },
+    {
+      "goals": 3,
+      "pending": false,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "match_id": "a5c1c50e-c1e7-4ba8-85e1-338596d48d8e",
+      "player_id": "P074"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "match_id": "a5c1c50e-c1e7-4ba8-85e1-338596d48d8e",
+      "player_id": "P075"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "match_id": "a5c1c50e-c1e7-4ba8-85e1-338596d48d8e",
+      "player_id": "P087"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "match_id": "46be7b80-59a7-44db-850e-24e260c6c685",
+      "player_id": "P032"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "46be7b80-59a7-44db-850e-24e260c6c685",
+      "player_id": "P052"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "46be7b80-59a7-44db-850e-24e260c6c685",
+      "player_id": "P056"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "match_id": "46be7b80-59a7-44db-850e-24e260c6c685",
+      "player_id": "P105"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "8972b1ad-f7ac-4eeb-8529-dc0d1b13b886",
+      "player_id": "P010"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "8972b1ad-f7ac-4eeb-8529-dc0d1b13b886",
+      "player_id": "P012"
+    },
+    {
+      "goals": 2,
+      "pending": true,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "8972b1ad-f7ac-4eeb-8529-dc0d1b13b886",
+      "player_id": "P015"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "match_id": "8972b1ad-f7ac-4eeb-8529-dc0d1b13b886",
+      "player_id": "P024"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "19a79f66-72be-4f3a-af59-7ac08ed0febf",
+      "player_id": "P047"
+    },
+    {
+      "goals": 3,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "5a778efd-e2f5-4d3e-b555-771c5f600f17",
+      "player_id": "P036"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "5a778efd-e2f5-4d3e-b555-771c5f600f17",
+      "player_id": "P038"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "5a778efd-e2f5-4d3e-b555-771c5f600f17",
+      "player_id": "P039"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "5a778efd-e2f5-4d3e-b555-771c5f600f17",
+      "player_id": "P040"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "match_id": "5a778efd-e2f5-4d3e-b555-771c5f600f17",
+      "player_id": "P101"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "match_id": "1db010c8-4291-451d-b9bf-c2d5aec20987",
+      "player_id": "P077"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "match_id": "1db010c8-4291-451d-b9bf-c2d5aec20987",
+      "player_id": "P083"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "c9c25f80-710e-4961-bac9-eaeab818e959",
+      "player_id": "P035"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "c9c25f80-710e-4961-bac9-eaeab818e959",
+      "player_id": "P036"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "c9c25f80-710e-4961-bac9-eaeab818e959",
+      "player_id": "P040"
+    },
+    {
+      "goals": 4,
+      "pending": false,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "match_id": "2a3d261e-4d59-427e-97fa-a4ee8fef2567",
+      "player_id": "P092"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "b7769f1c-4bff-4127-9875-a7ebc993b3b0",
+      "player_id": "P046"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "b7769f1c-4bff-4127-9875-a7ebc993b3b0",
+      "player_id": "P050"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "b7769f1c-4bff-4127-9875-a7ebc993b3b0",
+      "player_id": "P056"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "match_id": "21aaf1c4-962b-4aa9-9b88-1bef49d00d04",
+      "player_id": "P019"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "match_id": "21aaf1c4-962b-4aa9-9b88-1bef49d00d04",
+      "player_id": "P072"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "97854490-91df-4c58-a13b-ddb2e2933b0d",
+      "player_id": "P012"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "97854490-91df-4c58-a13b-ddb2e2933b0d",
+      "player_id": "P015"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "match_id": "97854490-91df-4c58-a13b-ddb2e2933b0d",
+      "player_id": "P029"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "match_id": "97854490-91df-4c58-a13b-ddb2e2933b0d",
+      "player_id": "P032"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "match_id": "97854490-91df-4c58-a13b-ddb2e2933b0d",
+      "player_id": "P105"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "match_id": "dcf3a7cb-3d56-422a-988f-16665d412692",
+      "player_id": "P006"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "match_id": "dcf3a7cb-3d56-422a-988f-16665d412692",
+      "player_id": "P061"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "863f41b2-b4d2-4498-a0b5-d67c00afb1eb",
+      "player_id": "P034"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "863f41b2-b4d2-4498-a0b5-d67c00afb1eb",
+      "player_id": "P035"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "863f41b2-b4d2-4498-a0b5-d67c00afb1eb",
+      "player_id": "P036"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "863f41b2-b4d2-4498-a0b5-d67c00afb1eb",
+      "player_id": "P038"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "c8fb4d29-f87c-4023-9802-ddcef35a59d5",
+      "player_id": "P044"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "c8fb4d29-f87c-4023-9802-ddcef35a59d5",
+      "player_id": "P045"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "c8fb4d29-f87c-4023-9802-ddcef35a59d5",
+      "player_id": "P048"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "c8fb4d29-f87c-4023-9802-ddcef35a59d5",
+      "player_id": "P049"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "c8fb4d29-f87c-4023-9802-ddcef35a59d5",
+      "player_id": "P050"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "match_id": "74437d53-bf9d-443b-9828-207dcc66fdd0",
+      "player_id": "P077"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "match_id": "74437d53-bf9d-443b-9828-207dcc66fdd0",
+      "player_id": "P080"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "match_id": "74437d53-bf9d-443b-9828-207dcc66fdd0",
+      "player_id": "P087"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "7bc02595-ad98-4512-b76c-33d12247fb23",
+      "player_id": "P056"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "7bc02595-ad98-4512-b76c-33d12247fb23",
+      "player_id": "P057"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "match_id": "6eaa0f8b-b23e-4495-af72-e913b7ae5fa9",
+      "player_id": "P020"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "match_id": "6eaa0f8b-b23e-4495-af72-e913b7ae5fa9",
+      "player_id": "P023"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "match_id": "6eaa0f8b-b23e-4495-af72-e913b7ae5fa9",
+      "player_id": "P025"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "match_id": "6eaa0f8b-b23e-4495-af72-e913b7ae5fa9",
+      "player_id": "P026"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "f5aed856-c5d5-4292-bd97-fcb67c5f7e62",
+      "match_id": "6eaa0f8b-b23e-4495-af72-e913b7ae5fa9",
+      "player_id": "P098"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "31afaea9-ddca-4f0a-894f-1602d691bb88",
+      "player_id": "P012"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "31afaea9-ddca-4f0a-894f-1602d691bb88",
+      "player_id": "P015"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "match_id": "31afaea9-ddca-4f0a-894f-1602d691bb88",
+      "player_id": "P072"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "match_id": "31afaea9-ddca-4f0a-894f-1602d691bb88",
+      "player_id": "P075"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "31afaea9-ddca-4f0a-894f-1602d691bb88",
+      "player_id": "P106"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "match_id": "6234125b-3c2a-4cd4-8b00-7695ed77c743",
+      "player_id": "P070"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "match_id": "6234125b-3c2a-4cd4-8b00-7695ed77c743",
+      "player_id": "P072"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "match_id": "6234125b-3c2a-4cd4-8b00-7695ed77c743",
+      "player_id": "P073"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "match_id": "9b3167cc-9ceb-4cdd-9195-e9b41228edc9",
+      "player_id": "P078"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "match_id": "9b3167cc-9ceb-4cdd-9195-e9b41228edc9",
+      "player_id": "P080"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "c3a0038f-ae25-4176-b0b4-d60f0e20ab76",
+      "player_id": "P044"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "c3a0038f-ae25-4176-b0b4-d60f0e20ab76",
+      "player_id": "P046"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "c3a0038f-ae25-4176-b0b4-d60f0e20ab76",
+      "player_id": "P047"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "c3a0038f-ae25-4176-b0b4-d60f0e20ab76",
+      "player_id": "P048"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "match_id": "2a76f2ee-db82-4c62-850a-ae990ff474fb",
+      "player_id": "P003"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "match_id": "2a76f2ee-db82-4c62-850a-ae990ff474fb",
+      "player_id": "P006"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "match_id": "2a76f2ee-db82-4c62-850a-ae990ff474fb",
+      "player_id": "P007"
+    },
+    {
+      "goals": 3,
+      "pending": false,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "match_id": "2a76f2ee-db82-4c62-850a-ae990ff474fb",
+      "player_id": "P107"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "8e35619e-78f0-4cc0-a3c0-6fbc807ab80b",
+      "player_id": "P035"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "8e35619e-78f0-4cc0-a3c0-6fbc807ab80b",
+      "player_id": "P036"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "match_id": "169b538b-51ba-46f1-b335-261d50d12bab",
+      "player_id": "P029"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "b5a83fc0-8446-400a-9aec-b94b4194fa34",
+      "match_id": "169b538b-51ba-46f1-b335-261d50d12bab",
+      "player_id": "P032"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "09464a7b-7e88-4c10-9a5c-177725bd79aa",
+      "match_id": "ac28f4ab-8ac4-444a-99d6-4a8a6550edc2",
+      "player_id": "P063"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "ac28f4ab-8ac4-444a-99d6-4a8a6550edc2",
+      "player_id": "P043"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "ac28f4ab-8ac4-444a-99d6-4a8a6550edc2",
+      "player_id": "P044"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "ac28f4ab-8ac4-444a-99d6-4a8a6550edc2",
+      "player_id": "P045"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "ac28f4ab-8ac4-444a-99d6-4a8a6550edc2",
+      "player_id": "P046"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "ac28f4ab-8ac4-444a-99d6-4a8a6550edc2",
+      "player_id": "P047"
+    },
+    {
+      "goals": 2,
+      "pending": false,
+      "team_id": "bcd13078-61e0-4b8f-a735-440010806585",
+      "match_id": "ac28f4ab-8ac4-444a-99d6-4a8a6550edc2",
+      "player_id": "P049"
+    },
+    {
+      "goals": 3,
+      "pending": false,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "77c873c4-d296-431f-9bca-b3e9f9a81bd6",
+      "player_id": "P010"
+    },
+    {
+      "goals": 3,
+      "pending": false,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "77c873c4-d296-431f-9bca-b3e9f9a81bd6",
+      "player_id": "P106"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "e5b706c1-0de4-44b7-82f6-3e7167234bff",
+      "match_id": "77c873c4-d296-431f-9bca-b3e9f9a81bd6",
+      "player_id": "P115"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "d102003a-5878-40fb-981b-99552e8c3059",
+      "match_id": "dba97b9d-0015-4b09-afb8-d4e8cc773648",
+      "player_id": "P074"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "match_id": "dba97b9d-0015-4b09-afb8-d4e8cc773648",
+      "player_id": "P078"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "ba7d948c-994a-4200-9d08-51e66015bfb4",
+      "match_id": "dba97b9d-0015-4b09-afb8-d4e8cc773648",
+      "player_id": "P077"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "350a6475-a5ce-4e49-b28a-170ac1aa4e5a",
+      "match_id": "0eab525e-d810-48c5-8a5f-5233170565a9",
+      "player_id": "P036"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "match_id": "60ce3c5e-b7cd-4d6f-894d-e588438746e8",
+      "player_id": "P006"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "2a27153a-f28a-487c-8ab3-238fa28b8e2a",
+      "match_id": "60ce3c5e-b7cd-4d6f-894d-e588438746e8",
+      "player_id": "P026"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "310ed638-d0c2-4869-bb1d-ceb3551e8a8f",
+      "match_id": "60ce3c5e-b7cd-4d6f-894d-e588438746e8",
+      "player_id": "P003"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "89f3c9ea-6996-4abe-9adb-9645ed9ffd0f",
+      "match_id": "59587cf5-cddc-4ee7-9320-8c7991f32b7f",
+      "player_id": "P059"
+    },
+    {
+      "goals": 1,
+      "pending": false,
+      "team_id": "58f83dcf-c613-4154-ad1d-d8cb6c8436a4",
+      "match_id": "59587cf5-cddc-4ee7-9320-8c7991f32b7f",
+      "player_id": "P093"
+    }
+  ],
+  "goal_meta": [
+    {
+      "excluded": false,
+      "match_id": "234f460a-976e-4c8f-8592-aba86ce8de7e"
+    },
+    {
+      "excluded": false,
+      "match_id": "3d6c1337-e2a6-4db5-bc85-b387b21a865a"
+    },
+    {
+      "excluded": false,
+      "match_id": "a5c1c50e-c1e7-4ba8-85e1-338596d48d8e"
+    },
+    {
+      "excluded": false,
+      "match_id": "46be7b80-59a7-44db-850e-24e260c6c685"
+    },
+    {
+      "excluded": false,
+      "match_id": "5a778efd-e2f5-4d3e-b555-771c5f600f17"
+    },
+    {
+      "excluded": false,
+      "match_id": "1db010c8-4291-451d-b9bf-c2d5aec20987"
+    },
+    {
+      "excluded": false,
+      "match_id": "2a3d261e-4d59-427e-97fa-a4ee8fef2567"
+    },
+    {
+      "excluded": false,
+      "match_id": "b7769f1c-4bff-4127-9875-a7ebc993b3b0"
+    },
+    {
+      "excluded": false,
+      "match_id": "21aaf1c4-962b-4aa9-9b88-1bef49d00d04"
+    },
+    {
+      "excluded": false,
+      "match_id": "97854490-91df-4c58-a13b-ddb2e2933b0d"
+    },
+    {
+      "excluded": false,
+      "match_id": "863f41b2-b4d2-4498-a0b5-d67c00afb1eb"
+    },
+    {
+      "excluded": false,
+      "match_id": "c8fb4d29-f87c-4023-9802-ddcef35a59d5"
+    },
+    {
+      "excluded": false,
+      "match_id": "74437d53-bf9d-443b-9828-207dcc66fdd0"
+    },
+    {
+      "excluded": false,
+      "match_id": "31afaea9-ddca-4f0a-894f-1602d691bb88"
+    },
+    {
+      "excluded": false,
+      "match_id": "c3a0038f-ae25-4176-b0b4-d60f0e20ab76"
+    },
+    {
+      "excluded": false,
+      "match_id": "2a76f2ee-db82-4c62-850a-ae990ff474fb"
+    },
+    {
+      "excluded": false,
+      "match_id": "169b538b-51ba-46f1-b335-261d50d12bab"
+    },
+    {
+      "excluded": false,
+      "match_id": "0eab525e-d810-48c5-8a5f-5233170565a9"
+    },
+    {
+      "excluded": false,
+      "match_id": "dba97b9d-0015-4b09-afb8-d4e8cc773648"
+    },
+    {
+      "excluded": false,
+      "match_id": "60ce3c5e-b7cd-4d6f-894d-e588438746e8"
+    },
+    {
+      "excluded": false,
+      "match_id": "59587cf5-cddc-4ee7-9320-8c7991f32b7f"
+    },
+    {
+      "excluded": false,
+      "match_id": "e5528ce2-82e6-4e72-b95c-f8b41527ecf2"
+    },
+    {
+      "excluded": false,
+      "match_id": "04d823a2-3496-49d5-9e5e-9e37508543a5"
+    },
+    {
+      "excluded": true,
+      "match_id": "22d0ea8f-4339-42ea-863c-c736cf2453d1"
+    },
+    {
+      "excluded": false,
+      "match_id": "8972b1ad-f7ac-4eeb-8529-dc0d1b13b886"
+    },
+    {
+      "excluded": false,
+      "match_id": "19a79f66-72be-4f3a-af59-7ac08ed0febf"
+    },
+    {
+      "excluded": false,
+      "match_id": "c9c25f80-710e-4961-bac9-eaeab818e959"
+    },
+    {
+      "excluded": false,
+      "match_id": "dcf3a7cb-3d56-422a-988f-16665d412692"
+    },
+    {
+      "excluded": false,
+      "match_id": "95923247-695a-4f7a-9c77-3d4da15831d5"
+    },
+    {
+      "excluded": false,
+      "match_id": "7bc02595-ad98-4512-b76c-33d12247fb23"
+    },
+    {
+      "excluded": false,
+      "match_id": "6eaa0f8b-b23e-4495-af72-e913b7ae5fa9"
+    },
+    {
+      "excluded": false,
+      "match_id": "6234125b-3c2a-4cd4-8b00-7695ed77c743"
+    },
+    {
+      "excluded": false,
+      "match_id": "8e35619e-78f0-4cc0-a3c0-6fbc807ab80b"
+    },
+    {
+      "excluded": false,
+      "match_id": "9b3167cc-9ceb-4cdd-9195-e9b41228edc9"
+    },
+    {
+      "excluded": false,
+      "match_id": "ac28f4ab-8ac4-444a-99d6-4a8a6550edc2"
+    },
+    {
+      "excluded": false,
+      "match_id": "77c873c4-d296-431f-9bca-b3e9f9a81bd6"
+    }
+  ],
+  "polls": [
+    {
+      "draws": 3,
+      "total": 19,
+      "match_id": "04d823a2-3496-49d5-9e5e-9e37508543a5",
+      "away_wins": 5,
+      "home_wins": 11
+    },
+    {
+      "draws": 0,
+      "total": 7,
+      "match_id": "0eab525e-d810-48c5-8a5f-5233170565a9",
+      "away_wins": 7,
+      "home_wins": 0
+    },
+    {
+      "draws": 2,
+      "total": 6,
+      "match_id": "169b538b-51ba-46f1-b335-261d50d12bab",
+      "away_wins": 2,
+      "home_wins": 2
+    },
+    {
+      "draws": 0,
+      "total": 12,
+      "match_id": "19a79f66-72be-4f3a-af59-7ac08ed0febf",
+      "away_wins": 11,
+      "home_wins": 1
+    },
+    {
+      "draws": 1,
+      "total": 12,
+      "match_id": "1db010c8-4291-451d-b9bf-c2d5aec20987",
+      "away_wins": 6,
+      "home_wins": 5
+    },
+    {
+      "draws": 2,
+      "total": 16,
+      "match_id": "21aaf1c4-962b-4aa9-9b88-1bef49d00d04",
+      "away_wins": 10,
+      "home_wins": 4
+    },
+    {
+      "draws": 0,
+      "total": 19,
+      "match_id": "22d0ea8f-4339-42ea-863c-c736cf2453d1",
+      "away_wins": 17,
+      "home_wins": 2
+    },
+    {
+      "draws": 2,
+      "total": 14,
+      "match_id": "234f460a-976e-4c8f-8592-aba86ce8de7e",
+      "away_wins": 8,
+      "home_wins": 4
+    },
+    {
+      "draws": 1,
+      "total": 16,
+      "match_id": "2a3d261e-4d59-427e-97fa-a4ee8fef2567",
+      "away_wins": 2,
+      "home_wins": 13
+    },
+    {
+      "draws": 1,
+      "total": 5,
+      "match_id": "2a76f2ee-db82-4c62-850a-ae990ff474fb",
+      "away_wins": 1,
+      "home_wins": 3
+    },
+    {
+      "draws": 2,
+      "total": 8,
+      "match_id": "31afaea9-ddca-4f0a-894f-1602d691bb88",
+      "away_wins": 2,
+      "home_wins": 4
+    },
+    {
+      "draws": 4,
+      "total": 16,
+      "match_id": "3d6c1337-e2a6-4db5-bc85-b387b21a865a",
+      "away_wins": 8,
+      "home_wins": 4
+    },
+    {
+      "draws": 1,
+      "total": 12,
+      "match_id": "46be7b80-59a7-44db-850e-24e260c6c685",
+      "away_wins": 1,
+      "home_wins": 10
+    },
+    {
+      "draws": 0,
+      "total": 7,
+      "match_id": "59587cf5-cddc-4ee7-9320-8c7991f32b7f",
+      "away_wins": 0,
+      "home_wins": 7
+    },
+    {
+      "draws": 0,
+      "total": 17,
+      "match_id": "5a778efd-e2f5-4d3e-b555-771c5f600f17",
+      "away_wins": 5,
+      "home_wins": 12
+    },
+    {
+      "draws": 0,
+      "total": 8,
+      "match_id": "60ce3c5e-b7cd-4d6f-894d-e588438746e8",
+      "away_wins": 7,
+      "home_wins": 1
+    },
+    {
+      "draws": 0,
+      "total": 7,
+      "match_id": "6234125b-3c2a-4cd4-8b00-7695ed77c743",
+      "away_wins": 2,
+      "home_wins": 5
+    },
+    {
+      "draws": 1,
+      "total": 12,
+      "match_id": "6eaa0f8b-b23e-4495-af72-e913b7ae5fa9",
+      "away_wins": 9,
+      "home_wins": 2
+    },
+    {
+      "draws": 0,
+      "total": 7,
+      "match_id": "74437d53-bf9d-443b-9828-207dcc66fdd0",
+      "away_wins": 1,
+      "home_wins": 6
+    },
+    {
+      "draws": 0,
+      "total": 8,
+      "match_id": "77c873c4-d296-431f-9bca-b3e9f9a81bd6",
+      "away_wins": 1,
+      "home_wins": 7
+    },
+    {
+      "draws": 0,
+      "total": 8,
+      "match_id": "7bc02595-ad98-4512-b76c-33d12247fb23",
+      "away_wins": 1,
+      "home_wins": 7
+    },
+    {
+      "draws": 1,
+      "total": 9,
+      "match_id": "863f41b2-b4d2-4498-a0b5-d67c00afb1eb",
+      "away_wins": 8,
+      "home_wins": 0
+    },
+    {
+      "draws": 2,
+      "total": 15,
+      "match_id": "8972b1ad-f7ac-4eeb-8529-dc0d1b13b886",
+      "away_wins": 9,
+      "home_wins": 4
+    },
+    {
+      "draws": 2,
+      "total": 6,
+      "match_id": "8e35619e-78f0-4cc0-a3c0-6fbc807ab80b",
+      "away_wins": 4,
+      "home_wins": 0
+    },
+    {
+      "draws": 2,
+      "total": 32,
+      "match_id": "95923247-695a-4f7a-9c77-3d4da15831d5",
+      "away_wins": 20,
+      "home_wins": 10
+    },
+    {
+      "draws": 2,
+      "total": 13,
+      "match_id": "97854490-91df-4c58-a13b-ddb2e2933b0d",
+      "away_wins": 8,
+      "home_wins": 3
+    },
+    {
+      "draws": 2,
+      "total": 6,
+      "match_id": "9b3167cc-9ceb-4cdd-9195-e9b41228edc9",
+      "away_wins": 2,
+      "home_wins": 2
+    },
+    {
+      "draws": 3,
+      "total": 12,
+      "match_id": "a5c1c50e-c1e7-4ba8-85e1-338596d48d8e",
+      "away_wins": 4,
+      "home_wins": 5
+    },
+    {
+      "draws": 0,
+      "total": 8,
+      "match_id": "ac28f4ab-8ac4-444a-99d6-4a8a6550edc2",
+      "away_wins": 8,
+      "home_wins": 0
+    },
+    {
+      "draws": 5,
+      "total": 20,
+      "match_id": "b7769f1c-4bff-4127-9875-a7ebc993b3b0",
+      "away_wins": 6,
+      "home_wins": 9
+    },
+    {
+      "draws": 0,
+      "total": 5,
+      "match_id": "c3a0038f-ae25-4176-b0b4-d60f0e20ab76",
+      "away_wins": 0,
+      "home_wins": 5
+    },
+    {
+      "draws": 0,
+      "total": 8,
+      "match_id": "c8fb4d29-f87c-4023-9802-ddcef35a59d5",
+      "away_wins": 8,
+      "home_wins": 0
+    },
+    {
+      "draws": 3,
+      "total": 16,
+      "match_id": "c9c25f80-710e-4961-bac9-eaeab818e959",
+      "away_wins": 4,
+      "home_wins": 9
+    },
+    {
+      "draws": 3,
+      "total": 8,
+      "match_id": "dba97b9d-0015-4b09-afb8-d4e8cc773648",
+      "away_wins": 3,
+      "home_wins": 2
+    },
+    {
+      "draws": 2,
+      "total": 15,
+      "match_id": "dcf3a7cb-3d56-422a-988f-16665d412692",
+      "away_wins": 2,
+      "home_wins": 11
+    },
+    {
+      "draws": 3,
+      "total": 19,
+      "match_id": "e5528ce2-82e6-4e72-b95c-f8b41527ecf2",
+      "away_wins": 7,
+      "home_wins": 9
+    }
+  ],
+  "posts": [
+    {
+      "id": "3b901505-a0ac-44ba-ba66-d134de6c8466",
+      "title": "🔥 طوفان دوم در راه است!",
+      "pinned": false,
+      "caption": "یک فصل پر از شور، هیجان، رقابت و خاطرات فراموش‌نشدنی گذشت؛ اما این پایان ماجرا نبود...\n\n۱۵ آبان، فصل دوم مسابقات فوتسال کالیگا چاشم آغاز می‌شود! ⚽️🏆\nاین بار با انگیزه‌هایی بزرگ‌تر، رقابت‌هایی نفس‌گیرتر و داستان‌هایی تازه.\nتیم‌هایی که برای فتح قله قهرمانی می‌جنگند، ستاره‌هایی که برای درخشش به میدان می‌آیند و هوادارانی که با شور و تعصب خود، به سکوها جان می‌بخشند.\nاینجا فقط یک مسابقه نیست؛ اینجا میدان رقابت، رفاقت، احترام و افتخار است.\nجایی که هر گل، یک خاطره می‌سازد و هر مسابقه، فصلی تازه در تاریخ ورزش چاشم رقم می‌زند.\n\nفصل دوم کالیگا؛ نبردی تازه، قهرمانی تازه!\n⏳ ۱۵ آبان | آغاز یک داستان جدید...",
+      "published": true,
+      "created_at": "2026-10-29T20:55:36.98166+03:30",
+      "updated_at": "2026-10-29T20:55:36.98166+03:30"
+    },
+    {
+      "id": "54ee9b6a-8f38-450f-8783-503589b68172",
+      "title": "آغاز رسمی فصل دوم مسابقات",
+      "pinned": false,
+      "caption": "وقت آن رسیده که بار دیگر کنار هم جمع شویم؛ نه فقط برای تماشای فوتبال، بلکه برای ساختن لحظاتی که سال‌ها در خاطرمان خواهند ماند.\n⚽️ آیین افتتاحیه فصل دوم مسابقات فوتسال کالیگا چاشم برگزار می‌شود.\nکالیگا از دل علاقه و همدلی جوانان چاشم شکل گرفت و امروز، با همراهی شما، قدم به فصل دوم خود می‌گذارد.\nاین افتتاحیه، آغاز مسیری است که در آن رقابت در زمین جریان دارد و رفاقت، فراتر از سوت پایان ادامه پیدا می‌کند.\n📅 جمعه ۱۵ آبان ۱۴۰۵\n🕧 ساعت ۱۲:۳۰\n📍 سمنان، میدان استاندارد، بلوار جوان، سالن دانشگاه پیام نور سمنان\n\nاز تمامی اهالی عزیز چاشم، خانواده‌ها، ورزش‌دوستان و همراهان کالیگا دعوت می‌کنیم تا با حضور گرم خود، شکوه‌بخش مراسم افتتاحیه باشند.\nچون کالیگا، تنها متعلق به بازیکنان نیست؛ کالیگا متعلق به همه ماست. ❤️",
+      "published": true,
+      "created_at": "2026-11-01T14:38:15.76087+03:30",
+      "updated_at": "2026-11-01T14:38:15.76087+03:30"
+    },
+    {
+      "id": "071ed0e8-bd9a-4fd8-8451-26d04840019e",
+      "title": "تصاویر هفته اول و دوم",
+      "pinned": false,
+      "caption": "استقبال پرشور هم محلی‌ها از هفته اول و دوم مسابقات",
+      "published": true,
+      "created_at": "2026-11-18T00:50:08.58459+03:30",
+      "updated_at": "2026-11-18T00:50:08.58459+03:30"
+    }
+  ],
+  "announcements": [],
+  "media": [
+    {
+      "id": "006563c1-2e33-40e9-a8f1-7b48b15cf4c7",
+      "post_id": "3b901505-a0ac-44ba-ba66-d134de6c8466",
+      "alt_text": "🔥 طوفان دوم در راه است!",
+      "file_path": "posts/3b901505-a0ac-44ba-ba66-d134de6c8466/33debf90-f451-4c14-93d9-7f256f1b50a8.png",
+      "created_at": "2026-10-29T20:55:42.963297+03:30",
+      "media_type": "image",
+      "display_order": 0
+    },
+    {
+      "id": "dbbd2257-b4c2-404b-b48a-3b9ea7c54adf",
+      "post_id": "54ee9b6a-8f38-450f-8783-503589b68172",
+      "alt_text": "آغاز رسمی فصل دوم مسابقات",
+      "file_path": "posts/54ee9b6a-8f38-450f-8783-503589b68172/f1ed1e27-2274-408a-a907-32ed2eb3450e.png",
+      "created_at": "2026-11-01T14:38:23.737788+03:30",
+      "media_type": "image",
+      "display_order": 0
+    },
+    {
+      "id": "8968a9e9-dc29-45ee-825b-dc15e6f951f5",
+      "post_id": "071ed0e8-bd9a-4fd8-8451-26d04840019e",
+      "alt_text": "تصاویر هفته اول و دوم",
+      "file_path": "posts/071ed0e8-bd9a-4fd8-8451-26d04840019e/599b6c1c-8f8b-493f-bf50-ef53027b196e.jpg",
+      "created_at": "2026-11-18T00:50:16.550547+03:30",
+      "media_type": "image",
+      "display_order": 0
+    },
+    {
+      "id": "913f6b72-012d-4c67-a212-9f8825622762",
+      "post_id": "071ed0e8-bd9a-4fd8-8451-26d04840019e",
+      "alt_text": "تصاویر هفته اول و دوم",
+      "file_path": "posts/071ed0e8-bd9a-4fd8-8451-26d04840019e/3f5efeb9-209f-460f-ba26-7adfae870682.jpg",
+      "created_at": "2026-11-18T00:50:16.550547+03:30",
+      "media_type": "image",
+      "display_order": 1
+    },
+    {
+      "id": "b11d6c49-be91-4d90-b655-7d321b748711",
+      "post_id": "071ed0e8-bd9a-4fd8-8451-26d04840019e",
+      "alt_text": "تصاویر هفته اول و دوم",
+      "file_path": "posts/071ed0e8-bd9a-4fd8-8451-26d04840019e/e8f2483c-cecf-4521-920e-6572f1767049.jpg",
+      "created_at": "2026-11-18T00:50:16.550547+03:30",
+      "media_type": "image",
+      "display_order": 2
+    },
+    {
+      "id": "b473345b-d9be-41ac-b2df-1446ae11d4d4",
+      "post_id": "071ed0e8-bd9a-4fd8-8451-26d04840019e",
+      "alt_text": "تصاویر هفته اول و دوم",
+      "file_path": "posts/071ed0e8-bd9a-4fd8-8451-26d04840019e/61058f07-11c5-4d8e-af98-59b02cff7506.jpg",
+      "created_at": "2026-11-18T00:50:16.550547+03:30",
+      "media_type": "image",
+      "display_order": 3
+    }
+  ],
+  "season": 1405
+}

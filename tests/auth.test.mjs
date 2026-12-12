@@ -3,7 +3,18 @@ const sqlite=new DatabaseSync(':memory:');sqlite.exec('PRAGMA foreign_keys=ON');
 const DB={prepare(q){const st=sqlite.prepare(q);let p=[];return {bind(...v){p=v;return this;},async all(){return {results:st.all(...p)};},async first(){return st.get(...p)||null;}};},async batch(q){sqlite.exec('BEGIN');try{const a=[];for(const s of q)a.push(await s.all());sqlite.exec('COMMIT');return a;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
 const password='Kaliga-V3-TEST-only!',hash='$2y$10$PSqxjiKSZX91CdyonWfdzOhR.JfaWZio.IZsMi3y8kLNaWzDdPPKK';
 // Actual crypto oracle: local Python bcrypt, NOT the production JS library or Workers runtime.
-function py(action,p,h){const r=spawnSync(process.env.KALIGA_TEST_PYTHON||'python3',['-c',`import bcrypt,json,sys\na,p,h=json.load(sys.stdin)\nprint(json.dumps(bcrypt.checkpw(p.encode(),h.encode()) if a=='compare' else bcrypt.hashpw(p.encode(),bcrypt.gensalt(rounds=10)).decode()))`],{input:JSON.stringify([action,p,h]),encoding:'utf8'});if(r.status!==0)throw Error('Python bcrypt unavailable');return JSON.parse(r.stdout);}
+function py(action,p,h){const r=spawnSync(process.env.KALIGA_TEST_PYTHON||'python3',['-c',`import json,sys,secrets,ctypes,ctypes.util
+from hmac import compare_digest
+a,p,h=json.load(sys.stdin)
+try:
+ import bcrypt
+ result=bcrypt.checkpw(p.encode(),h.encode()) if a=='compare' else bcrypt.hashpw(p.encode(),bcrypt.gensalt(rounds=10)).decode()
+except ImportError:
+ lib=ctypes.CDLL(ctypes.util.find_library('crypt'));lib.crypt.argtypes=[ctypes.c_char_p,ctypes.c_char_p];lib.crypt.restype=ctypes.c_char_p
+ salt=h if a=='compare' else '$2b$10$'+''.join(secrets.choice('./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789') for _ in range(21))+secrets.choice('.Oeu')
+ actual=lib.crypt(p.encode(),salt.encode()).decode()
+ result=compare_digest(actual,h) if a=='compare' else actual
+print(json.dumps(result))`],{input:JSON.stringify([action,p,h]),encoding:'utf8'});if(r.status!==0)throw Error('Python bcrypt unavailable');return JSON.parse(r.stdout);}
 const auth=createAuth({compare:(p,h)=>py('compare',p,h),hash:p=>py('hash',p,'')});
 let n=0;const test=async(t,fn)=>{await fn();console.log('PASS',t);n++;};
 const env={DB};async function req(a,b,options={}){let headers={'CF-Connecting-IP':'192.0.2.10','Content-Type':'application/json',...(options.headers||{})};let r=await auth(new Request('https://test.invalid/api/auth/'+a,{method:options.method||'POST',headers,body:b===undefined?undefined:JSON.stringify(b)}),{...env,...options.env},'/api/auth/'+a);return {status:r.status,data:await r.json()};}

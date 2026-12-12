@@ -52,6 +52,6 @@ export function createAuth(passwordCrypto=productionCrypto){return async functio
  const token=hex(crypto.getRandomValues(new Uint8Array(32))),expires=new Date(Date.now()+(role==='admin'?2:12)*3600000).toISOString();
  // Revoke expired sessions, then issue opaque token; only its hash is persisted.
  await db.batch([sql(db,"DELETE FROM api_sessions WHERE user_id=? AND (revoked_at IS NOT NULL OR julianday(expires_at)<=julianday('now'))",uid),sql(db,'INSERT INTO api_sessions(token_hash,user_id,expires_at) VALUES(?,?,?)',await digest(token),uid,expires)]);
- return out({ok:true,token,expires_at:expires,role},action==='register'?201:200);
+ return out({ok:true,token,expires_at:expires,role,username:name},action==='register'?201:200);
  }catch{return out({error:'AUTH_UNAVAILABLE'},503);}};}
 export const auth=createAuth();
