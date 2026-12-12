@@ -10,6 +10,17 @@ const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).joi
 const digest=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)));
 const digits=v=>v.replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)));
 export const username=v=>typeof v==='string'?digits(v.normalize('NFKC').trim().toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک')):'';
+// Admin identifiers follow the legacy gol-koochik/common.js normalization,
+// separately from member usernames. Keep the original label in the database.
+export const adminAlias=v=>typeof v==='string'?digits(v).trim().toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f\u202a-\u202e]/g,' ').replace(/\s+/g,' '):'';
+export const validAdminAlias=v=>typeof v==='string'&&v.length<=120&&adminAlias(v).trim().length>0&&adminAlias(v).length<=120&&!v.includes('\0');
+async function adminAccount(db,name){
+  const {results}=await db.prepare('SELECT user_id,username FROM admins').all();
+  const matches=results.filter(a=>validAdminAlias(a.username)&&adminAlias(a.username)===name);
+  // Fail closed on ambiguous aliases; never select an arbitrary manager.
+  if(matches.length!==1)return null;
+  return one(db,'SELECT a.user_id,c.password_hash FROM admins a JOIN account_credentials c ON c.user_id=a.user_id WHERE a.user_id=? AND a.username=?',matches[0].user_id,matches[0].username);
+}
 const phone=v=>typeof v==='string'?digits(v).replace(/[^0-9]/g,'').replace(/^(0098|98)(?=9\d{9}$)/,'0'):'';
 // Match the existing Kaliga signup rule: Unicode letters, numbers and underscore.
 export const memberName=v=>typeof v==='string'&&/^[\p{L}\p{N}_]{3,24}$/u.test(v);
@@ -25,7 +36,7 @@ export function createAuth(passwordCrypto=productionCrypto){return async functio
  if(action==='logout'){const token=r.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];if(token)await sql(db,"UPDATE api_sessions SET revoked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE token_hash=? AND revoked_at IS NULL",await digest(token)).all();return out({ok:true});}
  if(!await ready(db))return out({error:'MIGRATION_INCOMPLETE'},503);
  let b;try{b=await readBody(r);}catch{return out({error:'INVALID_INPUT'},400);}if(!b||typeof b!=='object')return out({error:'INVALID_INPUT'},400);
- const role=action==='register'?'member':b.role;const name=username(b.username);if(!['member','admin'].includes(role)||!name||name.length>120||!passwordOK(b.password,action==='register'?10:1)||(role==='member'&&!memberName(name)))return out({error:'INVALID_INPUT'},400);
+ const role=action==='register'?'member':b.role;const name=role==='admin'?adminAlias(b.username):username(b.username);if(!['member','admin'].includes(role)||!name||name.length>120||(role==='admin'&&!validAdminAlias(b.username))||!passwordOK(b.password,action==='register'?10:1)||(role==='member'&&!memberName(name)))return out({error:'INVALID_INPUT'},400);
  if(action==='register'&&env.KALIGA_ENABLE_REGISTRATION!=='yes')return out({error:'REGISTRATION_CLOSED'},403);
  if(!await limit(db,r,action,role+':'+name))return out({error:'TRY_LATER'},429);
  let uid;
@@ -35,7 +46,7 @@ export function createAuth(passwordCrypto=productionCrypto){return async functio
    uid=crypto.randomUUID();const hash=await passwordCrypto.hash(b.password);if(!validHash(hash))throw Error('hash');
    try{await db.batch([sql(db,'INSERT INTO accounts(id) VALUES(?)',uid),sql(db,'INSERT INTO member_profiles(user_id,username,phone) VALUES(?,?,?)',uid,name,mobile),sql(db,'INSERT INTO account_credentials(user_id,password_hash) VALUES(?,?)',uid,hash),sql(db,'INSERT INTO season_members(season_id,user_id) VALUES(1405,?)',uid)]);}catch{return out({error:'REGISTRATION_CONFLICT'},409);}
  }else{
-   const user=role==='admin'?await one(db,'SELECT a.user_id,c.password_hash FROM admins a JOIN account_credentials c ON c.user_id=a.user_id WHERE lower(a.username)=?',name):await one(db,"SELECT p.user_id,c.password_hash FROM member_profiles p JOIN account_credentials c ON c.user_id=p.user_id WHERE p.username=? AND p.status='active'",name);
+   const user=role==='admin'?await adminAccount(db,name):await one(db,"SELECT p.user_id,c.password_hash FROM member_profiles p JOIN account_credentials c ON c.user_id=p.user_id WHERE p.username=? AND p.status='active'",name);
    const ok=await passwordCrypto.compare(b.password,user?.password_hash||dummy);if(!user||!ok)return out({error:'INVALID_LOGIN'},401);uid=user.user_id;
  }
  const token=hex(crypto.getRandomValues(new Uint8Array(32))),expires=new Date(Date.now()+(role==='admin'?2:12)*3600000).toISOString();

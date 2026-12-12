@@ -1,4 +1,4 @@
-import {validHash,username,memberName} from './auth.js';
+import {validHash,username,memberName,adminAlias,validAdminAlias} from './auth.js';
 // No credentials in this snapshot. Staging/commit gated independently of normal login.
 const lists=['accounts','profiles','admins','predictions','legacy','phone_legacy','matches'];
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(x);
@@ -28,7 +28,7 @@ export function validateSnapshot(s){
   check(s.profiles.every(p=>['active','suspended'].includes(p.status)),'PROFILE_STATUS_INVALID');
   check(s.profiles.every(p=>stamp(p.created_at)),'PROFILE_TIMESTAMP_INVALID');
   check(s.admins.every(a=>users.has(a.user_id)&&str(a.username,1,120)&&stamp(a.created_at))&&unique(s.admins,a=>a.username),'INVALID_ADMINS');
-  if(v2){check(Array.isArray(s.credentials)&&s.credentials.length===s.accounts.length&&unique(s.credentials,c=>c?.user_id)&&s.credentials.every(c=>exactFields(c,['user_id','password_hash'])&&users.has(c.user_id)&&validHash(c.password_hash)), 'INVALID_CREDENTIALS');check(s.admins.every(a=>username(a.username)===a.username)&&unique(s.admins,a=>username(a.username)),'ADMIN_ALIAS_REVIEW_REQUIRED');}
+  if(v2){check(Array.isArray(s.credentials)&&s.credentials.length===s.accounts.length&&unique(s.credentials,c=>c?.user_id)&&s.credentials.every(c=>exactFields(c,['user_id','password_hash'])&&users.has(c.user_id)&&validHash(c.password_hash)), 'INVALID_CREDENTIALS');check(s.admins.every(a=>validAdminAlias(a.username)),'ADMIN_ALIAS_INVALID');check(unique(s.admins,a=>adminAlias(a.username)),'ADMIN_ALIAS_COLLISION');}
   const matches=new Map(s.matches.map(m=>[m.id,m]));
   check(s.matches.every(m=>uuid(m.id)&&['scheduled','live','finished'].includes(m.status)&&[m.home_score,m.away_score].every(x=>x===null||int(x,0,99))&&typeof m.published==='boolean'&&(m.status!=='finished'||(m.home_score!==null&&m.away_score!==null))),'INVALID_MATCHES');
   check(s.predictions.every(p=>uuid(p.id)&&profiles.has(p.user_id)&&matches.has(p.match_id)&&int(p.home_guess,0,60)&&int(p.away_guess,0,60)&&int(p.edits,0,20)&&stamp(p.created_at)&&stamp(p.updated_at)&&Date.parse(p.updated_at)>=Date.parse(p.created_at))&&unique(s.predictions,p=>p.match_id+':'+p.user_id),'INVALID_PREDICTIONS');
