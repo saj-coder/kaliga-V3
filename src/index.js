@@ -3,7 +3,7 @@ import { auth } from './auth.js';
 import { maintenance } from './maintenance.js';
 // Kaliga V3 — staging public and authenticated workflow API.
 import { workflow, WorkflowError } from './workflows.js';
-const VERSION = '1.0.0-static-build-preview';
+const VERSION = '1.0.1-static-leaderboard';
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const json = (data, status=200) => Response.json(data, { status, headers });
 const all = async (db, sql, ...params) => (await db.prepare(sql).bind(...params).all()).results;

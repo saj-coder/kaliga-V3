@@ -14,7 +14,7 @@ $('go').onclick=async()=>{
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').textContent);$('message').textContent='نتیجه کپی شد.';}catch{$('message').textContent='متن نتیجه را دستی کپی کن.';}};
 $('make').onclick=()=>{const a=crypto.getRandomValues(new Uint8Array(32));$('key').value=Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');$('key').type='text';$('key').select();$('message').textContent='این کلید را فقط برای تنظیم محرمانه کلادفلر کپی کن. آن را برای کسی نفرست.';};
 // No personal data, raw responses, or secret values are shown in reports.
-const transferVersion='1.0.0';
+const transferVersion='1.0.1';
 function parseSnapshot(text){
  text=text.replace(/^\uFEFF/,'').trim();
  if(text.startsWith('{'))return JSON.parse(text);

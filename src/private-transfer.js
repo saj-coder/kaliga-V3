@@ -1,5 +1,5 @@
 import {validHash,username,memberName,adminAlias,validAdminAlias} from './auth.js';
-// No credentials in this snapshot. Staging/commit gated independently of normal login.
+// Sensitive snapshot. Never log rows or credentials. Staging/commit gated independently of normal login.
 const lists=['accounts','profiles','admins','predictions','legacy','phone_legacy','matches'];
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(x);
 const stamp=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&/T/.test(x);
@@ -39,6 +39,18 @@ export function validateSnapshot(s){
   check(Object.entries(summary).every(([k,v])=>s.summary[k]===v),'SOURCE_SCORE_MISMATCH');
   return {counts:s.counts,summary};
 }
+// Compute the private per-member reference from the already validated input.
+// This is an import integrity check, not a public leaderboard generator.
+export function memberScoreReference(s){
+  const rows=new Map(s.profiles.map(p=>[p.user_id,{user_id:p.user_id,predictions:0,pending:0,points:0,exact_hits:0}]));
+  const matches=new Map(s.matches.map(m=>[m.id,m]));
+  for(const p of s.predictions){const r=rows.get(p.user_id),m=matches.get(p.match_id);r.predictions++;
+    if(m.status!=='finished'||m.home_score===null||m.away_score===null){r.pending++;continue;}
+    const v=m.home_score===p.home_guess&&m.away_score===p.away_guess?3:Math.sign(m.home_score-m.away_score)===Math.sign(p.home_guess-p.away_guess)?1:0;
+    r.points+=v;if(v===3)r.exact_hits++;
+  }return [...rows.values()];
+}
+const memberMismatchSQL=`SELECT count(*) FROM json_each(?) j LEFT JOIN season_leaderboard l ON l.season_id=1405 AND l.user_id=json_extract(j.value,'$.user_id') WHERE l.user_id IS NULL OR l.predictions IS NOT json_extract(j.value,'$.predictions') OR l.pending IS NOT json_extract(j.value,'$.pending') OR l.total_points IS NOT json_extract(j.value,'$.points') OR l.exact_hits IS NOT json_extract(j.value,'$.exact_hits')`;
 const sql=(db,q,...p)=>db.prepare(q).bind(...p);
 const emptyTables=['accounts','member_profiles','admins','predictions','legacy_predictions','legacy_phone_predictions','season_members','api_sessions','account_credentials'];
 const mismatchSQL=`SELECT count(*) AS n FROM json_each(?) j LEFT JOIN matches m ON m.id=json_extract(j.value,'$.id') AND m.season_id=1405 WHERE m.id IS NULL OR m.status IS NOT json_extract(j.value,'$.status') OR m.home_score IS NOT json_extract(j.value,'$.home_score') OR m.away_score IS NOT json_extract(j.value,'$.away_score') OR m.published IS NOT json_extract(j.value,'$.published')`;
@@ -47,7 +59,7 @@ const destinationEmpty=emptyTables.map(t=>`NOT EXISTS(SELECT 1 FROM ${t})`).join
 const sourceMatch=(db,s)=>sql(db,mismatchSQL,JSON.stringify(s.matches)).first();
 const insert=(db,table,fields,rows,season=false)=>{const out=[];for(let i=0;i<rows.length;i+=100){out.push(sql(db,`INSERT INTO ${table}(${season?'season_id,':''}${fields.join(',')}) SELECT ${season?'1405,':''}${fields.map(f=>`json_extract(j.value,'$.${f}')`).join(',')} FROM json_each(?) j`,JSON.stringify(rows.slice(i,i+100))));}return out;};
 export async function transfer(db,s,commit=false){
-  const info=validateSnapshot(s),marker=await db.prepare(markerSQL).first();
+  const info=validateSnapshot(s),memberReference=memberScoreReference(s),marker=await db.prepare(markerSQL).first();
   check(marker&&JSON.parse(marker.payload).public_data_imported===true,'PUBLIC_IMPORT_MISSING');
   const mismatch=await sourceMatch(db,s),n=await db.prepare('SELECT count(*) n FROM matches WHERE season_id=1405').first();
   check(mismatch.n===0&&n.n===s.matches.length,'DESTINATION_MATCHES_CHANGED');
@@ -55,7 +67,7 @@ export async function transfer(db,s,commit=false){
   check(empty.ok===1,'DESTINATION_NOT_EMPTY');
   const withCredentials=s.format==='kaliga-private-v2';
   if(withCredentials)check(s.admins.length>0,'NO_ADMIN_ACCOUNT');
-  if(!commit)return {ok:true,mode:'dry-run',...info,credentials_validated:withCredentials?s.credentials.length:0,credentials_imported:false};
+  if(!commit)return {ok:true,mode:'dry-run',...info,credentials_validated:withCredentials?s.credentials.length:0,credentials_imported:false,member_scores_validated:memberReference.length,exact_hits:memberReference.reduce((n,r)=>n+r.exact_hits,0)};
   check(Date.now()-Date.parse(s.exported_at)<=1800000&&Date.parse(s.exported_at)<=Date.now()+60000,'STALE_SNAPSHOT');
   // Entire import is one D1 batch, including repeat/race guard and scoring verification.
   const q=[sql(db,`INSERT INTO season_archive_snapshots(season_id,source_key,payload) SELECT 1405,'v3_private_history_import',CASE WHEN ${destinationEmpty} AND EXISTS(SELECT 1 FROM season_archive_snapshots WHERE season_id=1405 AND source_key='v3_initial_import' AND json_extract(payload,'$.public_data_imported')=1) AND (SELECT count(*) FROM matches WHERE season_id=1405)=? AND (${mismatchSQL.replace('SELECT count(*) AS n','SELECT count(*)')})=0 THEN json(?) ELSE NULL END`,s.matches.length,JSON.stringify(s.matches),JSON.stringify({exported_at:s.exported_at,...info,credentials_imported:withCredentials}))];
@@ -64,8 +76,8 @@ export async function transfer(db,s,commit=false){
   q.push(db.prepare('INSERT INTO season_members(season_id,user_id,joined_at) SELECT 1405,user_id,created_at FROM member_profiles'));
   q.push(...insert(db,'predictions',cols.predictions,s.predictions,true),...insert(db,'legacy_phone_predictions',cols.phone_legacy,s.phone_legacy,true));
   // A NULL payload aborts the transaction if any calculated aggregate differs.
-  q.push(sql(db,`UPDATE season_archive_snapshots SET payload=CASE WHEN (SELECT count(*) FROM prediction_points WHERE season_id=1405)=? AND (SELECT count(*) FROM prediction_points WHERE season_id=1405 AND points IS NULL)=? AND (SELECT coalesce(sum(points),0) FROM prediction_points WHERE season_id=1405)=? AND (SELECT count(distinct user_id) FROM prediction_points WHERE season_id=1405)=? AND (?=0 OR (SELECT count(*) FROM account_credentials)=(SELECT count(*) FROM accounts)) THEN json_set(payload,'$.predictions_imported',json('true'),'$.account_profiles_imported',json('true'),'$.legacy_predictions_imported',json('false'),'$.legacy_archive_static',json('true'),'$.accounts_imported',json(?)) ELSE NULL END WHERE season_id=1405 AND source_key='v3_initial_import'`,info.summary.total,info.summary.pending,info.summary.points,info.summary.participants,+withCredentials,withCredentials?'true':'false'));
+  q.push(sql(db,`UPDATE season_archive_snapshots SET payload=CASE WHEN (SELECT count(*) FROM prediction_points WHERE season_id=1405)=? AND (SELECT count(*) FROM prediction_points WHERE season_id=1405 AND points IS NULL)=? AND (SELECT coalesce(sum(points),0) FROM prediction_points WHERE season_id=1405)=? AND (SELECT count(distinct user_id) FROM prediction_points WHERE season_id=1405)=? AND (?=0 OR (SELECT count(*) FROM account_credentials)=(SELECT count(*) FROM accounts)) AND (SELECT count(*) FROM season_leaderboard WHERE season_id=1405)=? AND (${memberMismatchSQL})=0 THEN json_set(payload,'$.predictions_imported',json('true'),'$.account_profiles_imported',json('true'),'$.legacy_predictions_imported',json('false'),'$.legacy_archive_static',json('true'),'$.accounts_imported',json(?)) ELSE NULL END WHERE season_id=1405 AND source_key='v3_initial_import'`,info.summary.total,info.summary.pending,info.summary.points,info.summary.participants,+withCredentials,memberReference.length,JSON.stringify(memberReference),withCredentials?'true':'false'));
   check(q.length<=42,'IMPORT_TOO_LARGE');
   await db.batch(q);
-  return {ok:true,mode:'committed',...info,credentials_imported:withCredentials};
+  return {ok:true,mode:'committed',...info,credentials_imported:withCredentials,member_scores_verified:memberReference.length,exact_hits:memberReference.reduce((n,r)=>n+r.exact_hits,0)};
 }
