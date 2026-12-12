@@ -3,7 +3,7 @@ import { auth } from './auth.js';
 import { maintenance } from './maintenance.js';
 // Kaliga V3 — staging public and authenticated workflow API.
 import { workflow, WorkflowError } from './workflows.js';
-const VERSION = '1.0.1-static-leaderboard';
+const VERSION = '1.0.2-online-ready';
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const json = (data, status=200) => Response.json(data, { status, headers });
 const all = async (db, sql, ...params) => (await db.prepare(sql).bind(...params).all()).results;
@@ -23,9 +23,11 @@ async function health(db) {
   const objects = await all(db,"SELECT name,type FROM sqlite_master WHERE type IN ('table','view','trigger')");
   const has = (name,type) => objects.some(o=>o.name===name && o.type===type);
   const found = {tables: tables.filter(n=>has(n,'table')).length, views:views.filter(n=>has(n,'view')).length,triggers:triggers.filter(n=>has(n,'trigger')).length};
-  const ready = found.tables===tables.length && found.views===views.length && found.triggers===triggers.length;
+  const sessionColumns=await all(db,'PRAGMA table_info(api_sessions)');
+  const sessionRoles=sessionColumns.some(c=>c.name==='role');
+  const ready = found.tables===tables.length && found.views===views.length && found.triggers===triggers.length && sessionRoles;
   const imported=ready?await initialImport(db):null;
-  return json({initial_public_import:imported,static_archive:{...staticArchive,current_week:currentWeek},project:'Kaliga V3',version:VERSION,backend:'Cloudflare Workers',database:'Cloudflare D1',connection:'CONNECTED',status:ready?'ONLINE':'SCHEMA_INCOMPLETE',schema_ready:ready,expected:{tables:tables.length,views:views.length,triggers:triggers.length},found},ready?200:503);
+  return json({initial_public_import:imported,static_archive:{...staticArchive,current_week:currentWeek},project:'Kaliga V3',version:VERSION,backend:'Cloudflare Workers',database:'Cloudflare D1',connection:'CONNECTED',status:ready?'ONLINE':'SCHEMA_INCOMPLETE',schema_ready:ready,session_roles_ready:sessionRoles,expected:{tables:tables.length,views:views.length,triggers:triggers.length},found},ready?200:503);
 }
 export default {
   async fetch(request, env) {
@@ -41,8 +43,12 @@ export default {
       if (path==='/' || path==='/api/health') return await health(db);
       if(path==='/api/seasons/1405/current-week') {
         if(currentWeek===null)return json({season:1405,week:null,matches:[]});
-        const rows=await all(db,`SELECT m.id,m.week_number,m.match_number,m.match_date,m.kickoff_time,m.status,m.home_score,m.away_score,h.name AS home_team,a.name AS away_team FROM matches m JOIN seasons s ON s.id=m.season_id AND s.published=1 JOIN teams h ON h.season_id=m.season_id AND h.id=m.home_team_id JOIN teams a ON a.season_id=m.season_id AND a.id=m.away_team_id WHERE m.season_id=1405 AND m.published=1 AND m.week_number=? ORDER BY m.match_number`,currentWeek);
-        return json({season:1405,week:currentWeek,matches:rows});
+        const [games,scorers]=await db.batch([
+          db.prepare(`SELECT m.id,m.week_number,m.match_number,m.match_date,m.kickoff_time,m.status,m.home_score,m.away_score,h.name AS home_team,a.name AS away_team,coalesce(x.excluded,0) AS excluded FROM matches m JOIN seasons s ON s.id=m.season_id AND s.published=1 JOIN teams h ON h.season_id=m.season_id AND h.id=m.home_team_id JOIN teams a ON a.season_id=m.season_id AND a.id=m.away_team_id LEFT JOIN goal_meta x ON x.season_id=m.season_id AND x.match_id=m.id WHERE m.season_id=1405 AND m.published=1 AND m.week_number=? ORDER BY m.match_number`).bind(currentWeek),
+          db.prepare(`SELECT g.match_id,p.name,t.name AS team,g.goals,g.pending FROM goal_records g JOIN matches m ON m.season_id=g.season_id AND m.id=g.match_id JOIN seasons s ON s.id=m.season_id AND s.published=1 JOIN players p ON p.season_id=g.season_id AND p.id=g.player_id JOIN teams t ON t.season_id=g.season_id AND t.id=g.team_id LEFT JOIN goal_meta x ON x.season_id=m.season_id AND x.match_id=m.id WHERE g.season_id=1405 AND m.week_number=? AND m.published=1 AND m.status IN ('live','finished') AND coalesce(x.excluded,0)=0 ORDER BY m.match_number,g.player_id`).bind(currentWeek)
+        ]);
+        const grouped=new Map();for(const g of scorers.results){if(!grouped.has(g.match_id))grouped.set(g.match_id,[]);grouped.get(g.match_id).push({name:g.name,team:g.team,goals:g.goals,pending:!!g.pending});}
+        return json({season:1405,week:currentWeek,matches:games.results.map(m=>({...m,excluded:!!m.excluded,goals:grouped.get(m.id)||[]}))});
       }
       if (path==='/api/seasons') return json({seasons:await all(db,'SELECT id,label FROM seasons WHERE published=1 ORDER BY id DESC')});
       const match=path.match(/^\/api\/seasons\/([0-9]{4})\/([a-z]+)$/);

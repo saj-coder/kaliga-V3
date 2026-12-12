@@ -1,0 +1,5 @@
+
+> kaliga-v3@1.0.2 build
+> node scripts/build-static.mjs
+
+{"season":1405,"exported_at":"2026-12-12T10:34:50.51025+03:30","teams":12,"matches":66,"finished":36,"players":115,"official_goals":160,"assigned_goals":154,"poll_votes":428,"current_week":7}

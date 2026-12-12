@@ -1,0 +1,22 @@
+Public bucket: kaliga-1405-media
+Store each file under public/media/1405/ with its exact relative path.
+Only copy these public images. Never copy private registration uploads.
+
+teams/d851c340-64b8-4504-a1f8-3db67d3807ff.jpg
+teams/a0d77307-e923-41b1-a65b-5f1c81af3e25.jpg
+teams/15c9938f-a8a4-48df-9a62-a4e827ce0124.jpg
+teams/02ef7183-e69b-480f-8f9b-d4af8ea615a5.jpg
+teams/e8c7a3e5-6c21-4be5-acd7-6e24c9b66203.jpg
+teams/555ad475-224a-4a66-bd86-1dfd15b44586.jpg
+teams/35ef645a-430f-468d-b262-35eae603dabb.jpg
+teams/59872288-009a-47b5-85b5-85da39df0933.jpg
+teams/1444428e-55b0-4da6-8e86-572c956aac8d.jpg
+teams/d64de080-de5d-49b6-9345-6bf6298d255a.jpg
+teams/e67eaffd-ed55-4f62-a7a1-9a97dc7f0e13.jpg
+teams/34795039-ad2e-4ed3-a573-a0d31f4364d6.jpg
+posts/3b901505-a0ac-44ba-ba66-d134de6c8466/33debf90-f451-4c14-93d9-7f256f1b50a8.png
+posts/54ee9b6a-8f38-450f-8783-503589b68172/f1ed1e27-2274-408a-a907-32ed2eb3450e.png
+posts/071ed0e8-bd9a-4fd8-8451-26d04840019e/599b6c1c-8f8b-493f-bf50-ef53027b196e.jpg
+posts/071ed0e8-bd9a-4fd8-8451-26d04840019e/3f5efeb9-209f-460f-ba26-7adfae870682.jpg
+posts/071ed0e8-bd9a-4fd8-8451-26d04840019e/e8f2483c-cecf-4521-920e-6572f1767049.jpg
+posts/071ed0e8-bd9a-4fd8-8451-26d04840019e/61058f07-11c5-4d8e-af98-59b02cff7506.jpg

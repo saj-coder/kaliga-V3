@@ -1,0 +1,174 @@
+
+> kaliga-v3@1.0.2 test
+> node scripts/test-all.mjs
+
+
+=== auth.test.mjs ===
+(node:5493) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS login blocked before transfer
+PASS correct legacy bcrypt password logs in
+PASS wrong password rejected
+PASS unknown user same error
+PASS suspended user rejected
+PASS role cannot be forged
+PASS admin login
+PASS real member route accepts issued token
+PASS member denied admin route
+PASS admin route accepts admin token
+PASS token only stored hashed
+PASS logout revokes token
+PASS cross-origin login refused
+PASS registration blocked by default
+PASS registration, normalized Persian digits and membership
+PASS reject >72 UTF-8 byte password, not silent truncation
+PASS bounded login attempts
+PASS dual-role account cannot elevate a member token
+PASS member cannot reset another member
+PASS admin reset requires confirmed identity
+PASS wrong current admin password denied
+PASS admin resets member, revokes old sessions, writes safe audit
+PASS member can change own password and revoke all sessions
+PASS admin password reset cannot target an admin
+24 auth tests passed (Python bcrypt oracle; Workers not tested)
+
+=== import.test.mjs ===
+(node:5795) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS seed succeeds with constraints
+PASS source counts exact
+PASS results, scorer totals, pending and inactive preserved
+PASS no invented accounts or predictions
+PASS health shows real staged state
+PASS public matches, teams, goals and news reflect import
+PASS unmigrated poll never reports zero as real data
+PASS repeat import cannot overwrite a current result
+PASS member prediction history is locked until actual migration
+PASS admin-only roster remains protected
+10 import tests passed
+
+=== leaderboard.test.mjs ===
+PASS approved leaderboard totals and zero-prediction member
+PASS masked aliases and pre-rendered static leaderboard
+PASS future build rejects raw numeric identifiers
+3 leaderboard tests passed
+PASS missing approved leaderboard blocks deployment
+PASS stale leaderboard fails build when archived poll totals exceed it
+
+=== maintenance.test.mjs ===
+(node:5850) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS wrong secret rejected
+PASS missing secret rejected
+PASS correct key accepted
+PASS synthetic PBKDF2 vector correct
+PASS synthetic KV write read delete
+PASS aggregate reconciliation
+PASS dry run is read-only
+PASS invalid source summary rejected
+PASS wrong match status rejected
+PASS unexpected credential field rejected
+PASS commit requires explicit flag and confirmation
+PASS stale snapshot rejected
+PASS guarded import atomic and exact
+PASS cannot repeat or overwrite
+PASS credential import sets login readiness
+PASS real-sized synthetic preflight: 73 accounts / 445 predictions / static legacy archive
+PASS forced late database failure rolls back every imported row
+PASS per-member score mismatch rolls back despite matching overall totals
+PASS real-sized synthetic import preserves all records and seasons
+PASS all imported hashes stored but not exposed in reports
+20 maintenance tests passed
+
+=== public-api.test.mjs ===
+(node:5861) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS empty schema health
+PASS empty seasons
+PASS seasons hide unpublished
+PASS hidden season denied
+PASS team isolation
+PASS published matches only
+PASS prediction time and status
+PASS goals latest week and hidden/excluded
+PASS historical goals isolated
+PASS poll aggregates no personal data
+PASS posts and media hide drafts and creator
+PASS announcements hide drafts
+PASS no public private endpoints
+PASS writes denied
+PASS pending prediction retained and season ranked independently
+PASS result correction recomputes points
+PASS missing schema detected
+17 tests passed
+
+=== reports.test.mjs ===
+(node:5872) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS health 46 tables
+PASS report requires admin session
+PASS invalid date range rejected
+PASS Tehran date boundaries and distinct ids
+PASS missing days filled
+PASS goal report protects roster and stays in season
+PASS goal report sums pending and excludes marked match
+7 report tests passed
+
+=== session-migration.test.mjs ===
+PASS additive migration revokes only old sessions and preserves accounts and fixtures
+(node:5883) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== static-build.test.mjs ===
+(node:5894) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS guard prevents overwriting modified destination, rollback
+PASS reconciliation preserves all source match/player/goal rows
+PASS public static HTML contains no script or API dependency
+PASS build recalculates table and scorers once from changed source
+PASS current-week endpoint exposes only six week-seven matches
+PASS exports require admin; archive blocked before actual private import
+PASS weekly export exact; no phone or credential fields
+PASS archive export contains no private rows after import marker
+8 static-build tests passed
+PASS archived and future matches cannot be edited from ordinary admin API
+PASS open matches only includes eligible upcoming matches
+PASS weekly export reports completeness
+PASS current-week score and scorers update online; other weeks never returned
+
+=== workflows.test.mjs ===
+(node:5927) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS health 46 tables
+PASS anonymous denied
+PASS member cannot access admin
+PASS expired session denied
+PASS member blocked from other season
+PASS new prediction kept pending
+PASS wrong-season match rejected
+PASS cooldown
+PASS edit limit
+PASS invalid goals rollback result and audit
+PASS valid match update + goals + audit
+PASS exact prediction retained; no online publication of points
+PASS stale revision rejected
+PASS score correction preserves scorers and internal reconciliation
+PASS prediction closed after result
+PASS rankings isolated
+PASS player counter P108
+PASS player team immutable
+PASS support ticket created
+PASS support inaccessible to other user
+PASS support cooldown blocks spam
+PASS admin reply and status
+PASS closed ticket blocks reply
+PASS draft hidden; publish visible
+PASS suspended account denied
+PASS new season initialized separately
+PASS create match and audit
+PASS wrong season roster not accepted
+PASS counter rollback
+PASS create team
+PASS publish announcement
+PASS revoked session denied
+32 workflow tests passed
