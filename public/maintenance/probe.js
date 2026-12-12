@@ -14,7 +14,7 @@ $('go').onclick=async()=>{
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').textContent);$('message').textContent='نتیجه کپی شد.';}catch{$('message').textContent='متن نتیجه را دستی کپی کن.';}};
 $('make').onclick=()=>{const a=crypto.getRandomValues(new Uint8Array(32));$('key').value=Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');$('key').type='text';$('key').select();$('message').textContent='این کلید را فقط برای تنظیم محرمانه کلادفلر کپی کن. آن را برای کسی نفرست.';};
 // No personal data, raw responses, or secret values are shown in reports.
-const transferVersion='0.9.1';
+const transferVersion='0.9.4';
 function parseSnapshot(text){
  text=text.replace(/^\uFEFF/,'').trim();
  if(text.startsWith('{'))return JSON.parse(text);
@@ -23,7 +23,7 @@ function parseSnapshot(text){
  const field=m[1].trim();
  return JSON.parse(field.startsWith('"')&&field.endsWith('"')?field.slice(1,-1).replace(/""/g,'"'):field);
 }
-const safeCodes=new Set(['INVALID_FORMAT','INVALID_COUNTS','INVALID_ACCOUNTS','INVALID_PROFILES','INVALID_ADMINS','INVALID_CREDENTIALS','ADMIN_ALIAS_REVIEW_REQUIRED','INVALID_MATCHES','INVALID_PREDICTIONS','INVALID_PHONE_LEGACY','INVALID_LEGACY','SOURCE_SCORE_MISMATCH','PUBLIC_IMPORT_MISSING','DESTINATION_MATCHES_CHANGED','DESTINATION_NOT_EMPTY','NO_ADMIN_ACCOUNT','STALE_SNAPSHOT','IMPORT_TOO_LARGE','CREDENTIAL_SNAPSHOT_REQUIRED','PROBE_FAILED','SECRET_NOT_BOUND','SECRET_FORMAT_INVALID','KEY_NOT_RECEIVED','KEY_FORMAT_INVALID','KEY_MISMATCH']);
+const safeCodes=new Set(['INVALID_FORMAT','INVALID_COUNTS','INVALID_ACCOUNTS','INVALID_PROFILES','INVALID_ADMINS','INVALID_CREDENTIALS','ADMIN_ALIAS_REVIEW_REQUIRED','INVALID_MATCHES','INVALID_PREDICTIONS','INVALID_PHONE_LEGACY','INVALID_LEGACY','LEGACY_ARCHIVE_ONLY','SOURCE_SCORE_MISMATCH','PUBLIC_IMPORT_MISSING','DESTINATION_MATCHES_CHANGED','DESTINATION_NOT_EMPTY','NO_ADMIN_ACCOUNT','STALE_SNAPSHOT','IMPORT_TOO_LARGE','CREDENTIAL_SNAPSHOT_REQUIRED','PROBE_FAILED','SECRET_NOT_BOUND','SECRET_FORMAT_INVALID','KEY_NOT_RECEIVED','KEY_FORMAT_INVALID','KEY_MISMATCH']);
 for(const k of ['accounts','profiles','admins','predictions','legacy','phone_legacy','matches']){safeCodes.add('INVALID_ROWS_'+k);safeCodes.add('DUPLICATE_'+k);}
 const safeText=new Map([['Not found','REQUEST_NOT_AUTHORIZED_OR_ROUTE_MISSING'],['Snapshot too large','SERVER_SIZE_LIMIT'],['Transfer rejected; no partial commit','SERVER_TRANSFER_REJECTED'],['Import not enabled','IMPORT_DISABLED'],['JSON required','JSON_REQUIRED'],['No snapshot','NO_SNAPSHOT']]);
 function safeError(body){const e=body?.code||body?.error;return safeCodes.has(e)?e:safeText.get(e)||'SERVER_ERROR';}
@@ -50,6 +50,10 @@ async function privateTransfer(commit){
   if(!snapshot||typeof snapshot!=='object'||!['kaliga-private-v1','kaliga-private-v2'].includes(snapshot.format)){report.code='INVALID_FORMAT';show('نوع فایل انتقال معتبر نیست.');return;}
   report.file_format=snapshot.format;
   report.local_counts={};for(const k of ['accounts','credentials','profiles','admins','predictions','legacy','phone_legacy','matches'])if(Array.isArray(snapshot[k]))report.local_counts[k]=snapshot[k].length;
+  // Season 1404 is a public static aggregate only. Never send its individual votes.
+  if(!Array.isArray(snapshot.legacy)||snapshot.counts?.legacy!==snapshot.legacy.length){report.code='INVALID_COUNTS';show('تعداد رکوردهای آرشیو معتبر نیست.');return;}
+  report.legacy_excluded=snapshot.legacy.length;
+  snapshot.legacy=[];snapshot.counts.legacy=0;
   const body=JSON.stringify(snapshot);report.request_bytes=new TextEncoder().encode(body).length;
   if(report.request_bytes>1048576){report.code='SERVER_SIZE_LIMIT';show('حجم داده از حد فعلی سرور بیشتر است.');return;}
   const headers={Authorization:'Bearer '+key,'Content-Type':'application/json'};
