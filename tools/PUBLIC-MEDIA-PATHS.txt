@@ -1,6 +1,5 @@
 Public bucket: kaliga-1405-media
-Store each file under public/media/1405/ with its exact relative path.
-Only copy these public images. Never copy private registration uploads.
+Destination: public/media/1405/<relative path>
 
 teams/d851c340-64b8-4504-a1f8-3db67d3807ff.jpg
 teams/a0d77307-e923-41b1-a65b-5f1c81af3e25.jpg

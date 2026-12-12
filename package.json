@@ -1,6 +1,6 @@
 {
   "name": "kaliga-v3",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,13 +8,10 @@
     "dev": "wrangler dev",
     "db:local": "wrangler d1 migrations apply kaliga-v3-db --local",
     "db:remote": "wrangler d1 migrations apply kaliga-v3-db --remote",
-    "build": "node scripts/build-static.mjs",
-    "test": "node scripts/test-all.mjs"
+    "build": "node scripts/build-static.mjs && node scripts/build-extras.mjs",
+    "test": "node scripts/test-all.mjs",
+    "test:extras": "node --test scripts/extras.test.mjs"
   },
-  "devDependencies": {
-    "wrangler": "^4.0.0"
-  },
-  "dependencies": {
-    "bcryptjs": "3.0.3"
-  }
+  "devDependencies": {"wrangler": "^4.0.0"},
+  "dependencies": {"bcryptjs": "3.0.3"}
 }
