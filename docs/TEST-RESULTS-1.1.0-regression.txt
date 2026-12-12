@@ -1,0 +1,80 @@
+
+> kaliga-v3@1.1.0 test:extras
+> node --test scripts/extras.test.mjs
+
+TAP version 13
+# Subtest: home and FAQ rendered before request, no visit script by default
+ok 1 - home and FAQ rendered before request, no visit script by default
+  ---
+  duration_ms: 42.123069
+  type: 'test'
+  ...
+# Subtest: escaping source text, stale report and raw numeric aliases rejected
+ok 2 - escaping source text, stale report and raw numeric aliases rejected
+  ---
+  duration_ms: 23.660156
+  type: 'test'
+  ...
+# Subtest: build integration is idempotent and fails on unknown worker
+ok 3 - build integration is idempotent and fails on unknown worker
+  ---
+  duration_ms: 0.305513
+  type: 'test'
+  ...
+# Subtest: optional analytics markup and links have no duplication
+ok 4 - optional analytics markup and links have no duplication
+  ---
+  duration_ms: 2.332412
+  type: 'test'
+  ...
+# Subtest: analytics off means no DB access
+ok 5 - analytics off means no DB access
+  ---
+  duration_ms: 37.786244
+  type: 'test'
+  ...
+# Subtest: analytics enabled only accepts allowlisted public path; no identifiers stored
+ok 6 - analytics enabled only accepts allowlisted public path; no identifiers stored
+  ---
+  duration_ms: 4.186285
+  type: 'test'
+  ...
+# Subtest: analytics rejects cross-origin, wrong method and oversized body; skips bots
+ok 7 - analytics rejects cross-origin, wrong method and oversized body; skips bots
+  ---
+  duration_ms: 3.310839
+  type: 'test'
+  ...
+# Subtest: Telegram disabled by default; no user content sent; network failures contained
+ok 8 - Telegram disabled by default; no user content sent; network failures contained
+  ---
+  duration_ms: 2.151012
+  type: 'test'
+  ...
+# Subtest: weekly review carries pending predictions, adds new scores once, preserves zero-prediction member
+ok 9 - weekly review carries pending predictions, adds new scores once, preserves zero-prediction member
+  ---
+  duration_ms: 5.660344
+  type: 'test'
+  ...
+# Subtest: weekly review refuses lost predictions, inconsistent results, invalid totals and duplicate books
+ok 10 - weekly review refuses lost predictions, inconsistent results, invalid totals and duplicate books
+  ---
+  duration_ms: 5.338626
+  type: 'test'
+  ...
+# Subtest: numeric usernames masked, collisions rejected
+ok 11 - numeric usernames masked, collisions rejected
+  ---
+  duration_ms: 3.350696
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 253.508284

@@ -1,0 +1,242 @@
+TAP version 13
+# Subtest: home and FAQ rendered before request, no visit script by default
+ok 1 - home and FAQ rendered before request, no visit script by default
+  ---
+  duration_ms: 64.953293
+  type: 'test'
+  ...
+# Subtest: escaping source text, stale report and raw numeric aliases rejected
+ok 2 - escaping source text, stale report and raw numeric aliases rejected
+  ---
+  duration_ms: 31.743194
+  type: 'test'
+  ...
+# Subtest: build integration is idempotent and fails on unknown worker
+ok 3 - build integration is idempotent and fails on unknown worker
+  ---
+  duration_ms: 0.500859
+  type: 'test'
+  ...
+# Subtest: optional analytics markup and links have no duplication
+ok 4 - optional analytics markup and links have no duplication
+  ---
+  duration_ms: 2.441252
+  type: 'test'
+  ...
+# Subtest: analytics off means no DB access
+ok 5 - analytics off means no DB access
+  ---
+  duration_ms: 24.653038
+  type: 'test'
+  ...
+# Subtest: analytics enabled only accepts allowlisted public path; no identifiers stored
+ok 6 - analytics enabled only accepts allowlisted public path; no identifiers stored
+  ---
+  duration_ms: 4.696207
+  type: 'test'
+  ...
+# Subtest: analytics rejects cross-origin, wrong method and oversized body; skips bots
+ok 7 - analytics rejects cross-origin, wrong method and oversized body; skips bots
+  ---
+  duration_ms: 2.199091
+  type: 'test'
+  ...
+# Subtest: Telegram disabled by default; no user content sent; network failures contained
+ok 8 - Telegram disabled by default; no user content sent; network failures contained
+  ---
+  duration_ms: 2.320109
+  type: 'test'
+  ...
+# Subtest: weekly review carries pending predictions, adds new scores once, preserves zero-prediction member
+ok 9 - weekly review carries pending predictions, adds new scores once, preserves zero-prediction member
+  ---
+  duration_ms: 5.9951
+  type: 'test'
+  ...
+# Subtest: weekly review refuses lost predictions, inconsistent results, invalid totals and duplicate books
+ok 10 - weekly review refuses lost predictions, inconsistent results, invalid totals and duplicate books
+  ---
+  duration_ms: 3.07381
+  type: 'test'
+  ...
+# Subtest: numeric usernames masked, collisions rejected
+ok 11 - numeric usernames masked, collisions rejected
+  ---
+  duration_ms: 1.274707
+  type: 'test'
+  ...
+# (node:1607) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: valid public source; reject injected private fields, duplicates and overcounted goals
+ok 12 - valid public source; reject injected private fields, duplicates and overcounted goals
+  ---
+  duration_ms: 4.785171
+  type: 'test'
+  ...
+# Subtest: real SQLite: dry run changes nothing; matching build commits public updates atomically
+ok 13 - real SQLite: dry run changes nothing; matching build commits public updates atomically
+  ---
+  duration_ms: 21.500265
+  type: 'test'
+  ...
+# Subtest: public sync rejects private data present or changed fixture identity
+ok 14 - public sync rejects private data present or changed fixture identity
+  ---
+  duration_ms: 9.117186
+  type: 'test'
+  ...
+# Subtest: public sync rolls back on failed scorer insert
+ok 15 - public sync rolls back on failed scorer insert
+  ---
+  duration_ms: 11.184964
+  type: 'test'
+  ...
+# Subtest: published leaderboard must match each user not only total
+ok 16 - published leaderboard must match each user not only total
+  ---
+  duration_ms: 0.486141
+  type: 'test'
+  ...
+# Subtest: private support history atomic, closed ticket preserved, ordinary trigger remains
+ok 17 - private support history atomic, closed ticket preserved, ordinary trigger remains
+  ---
+  duration_ms: 4.407834
+  type: 'test'
+  ...
+# Subtest: support import fails with unknown owner and no partial writes
+ok 18 - support import fails with unknown owner and no partial writes
+  ---
+  duration_ms: 2.694408
+  type: 'test'
+  ...
+# Subtest: commit route requires explicit flag and freeze confirmation
+ok 19 - commit route requires explicit flag and freeze confirmation
+  ---
+  duration_ms: 17.331021
+  type: 'test'
+  ...
+# Subtest: historical aggregates reject identity fields, invalid counts and duplicate buckets
+ok 20 - historical aggregates reject identity fields, invalid counts and duplicate buckets
+  ---
+  duration_ms: 0.748493
+  type: 'test'
+  ...
+# Subtest: historical admin import stored once; no fabricated page-view rows; filter works
+ok 21 - historical admin import stored once; no fabricated page-view rows; filter works
+  ---
+  duration_ms: 6.34041
+  type: 'test'
+  ...
+# Subtest: media paths restricted to post, no external URL or traversal
+ok 22 - media paths restricted to post, no external URL or traversal
+  ---
+  duration_ms: 0.602616
+  type: 'test'
+  ...
+# Subtest: admin media replace and independent content export do not update match data
+ok 23 - admin media replace and independent content export do not update match data
+  ---
+  duration_ms: 4.151379
+  type: 'test'
+  ...
+# Subtest: anonymous analytics production only by default; opt-out works
+ok 24 - anonymous analytics production only by default; opt-out works
+  ---
+  duration_ms: 0.143606
+  type: 'test'
+  ...
+# Subtest: design preserves existing content and adds no duplicate collector; media counts actual paths
+ok 25 - design preserves existing content and adds no duplicate collector; media counts actual paths
+  ---
+  duration_ms: 1.004956
+  type: 'test'
+  ...
+# Subtest: build anchors preserve authenticated workflow and maintenance gates, fail closed
+ok 26 - build anchors preserve authenticated workflow and maintenance gates, fail closed
+  ---
+  duration_ms: 85.546455
+  type: 'test'
+  ...
+# Subtest: admin integration compiles and retains earlier site-support code
+ok 27 - admin integration compiles and retains earlier site-support code
+  ---
+  duration_ms: 28.41969
+  type: 'test'
+  ...
+# Subtest: worker launch integration composes with extras and support, syntax valid
+ok 28 - worker launch integration composes with extras and support, syntax valid
+  ---
+  duration_ms: 32.728248
+  type: 'test'
+  ...
+# Subtest: media manifest contains exactly 18 approved paths; rejects other files
+ok 29 - media manifest contains exactly 18 approved paths; rejects other files
+  ---
+  duration_ms: 2.774926
+  type: 'test'
+  ...
+# Subtest: ZIP only contains the allowlisted destination and valid image bytes
+ok 30 - ZIP only contains the allowlisted destination and valid image bytes
+  ---
+  duration_ms: 1.90053
+  type: 'test'
+  ...
+# (node:1639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: patch exact anchors and idempotent
+ok 31 - patch exact anchors and idempotent
+  ---
+  duration_ms: 2.998179
+  type: 'test'
+  ...
+# Subtest: private ticket, admin username listing, atomic reply and close
+ok 32 - private ticket, admin username listing, atomic reply and close
+  ---
+  duration_ms: 4.950795
+  type: 'test'
+  ...
+# Subtest: default admin response is answered; member cannot select status
+ok 33 - default admin response is answered; member cannot select status
+  ---
+  duration_ms: 3.802167
+  type: 'test'
+  ...
+# Subtest: cooldown rolls back new ticket and existing ticket reply
+ok 34 - cooldown rolls back new ticket and existing ticket reply
+  ---
+  duration_ms: 1.834985
+  type: 'test'
+  ...
+# Subtest: status write failure rolls back admin reply
+ok 35 - status write failure rolls back admin reply
+  ---
+  duration_ms: 1.346477
+  type: 'test'
+  ...
+# Subtest: worker no longer calls Telegram, and reports site-only support
+ok 36 - worker no longer calls Telegram, and reports site-only support
+  ---
+  duration_ms: 0.30723
+  type: 'test'
+  ...
+# Subtest: account routes to support before stats, uses text DOM, parses and is idempotent
+ok 37 - account routes to support before stats, uses text DOM, parses and is idempotent
+  ---
+  duration_ms: 42.260219
+  type: 'test'
+  ...
+# Subtest: admin sends reply and status in one operation, supports pagination, parses and is idempotent
+ok 38 - admin sends reply and status in one operation, supports pagination, parses and is idempotent
+  ---
+  duration_ms: 36.493604
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 314.342511
